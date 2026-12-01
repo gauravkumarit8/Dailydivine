@@ -1507,6 +1507,36 @@ The owner asked for a plan to fill the content gaps after the strict review. Add
 
 **Not verified:** none of this is a compile or a device run; the screen has never been seen. Scrolling performance of the 70-passage chapter 2 and the look of the long Sanskrit are unchecked. The proofreading of the remaining about 37 disagreements is still open.
 
+### 2026-11-27 — Round AJ (planning only: Hinduism with Sanskrit plus translations in other languages)
+
+**Owner's direction:** do not work on other religions for now; focus on Hinduism and find a stable way to show the Sanskrit with the translation in other languages (Hindi and later others). The Buddhism rebuild from SuttaCentral was about to start and is **paused** (nothing changed).
+
+**Result:** `HINDUISM_MULTILANGUAGE_DESIGN.md` (repo root): how it works today, the stable design (canonical `chapter.verse` key; translation packs with metadata; a resolver with a fallback chain; a curated append-only daily rotation with today's pick pinned; `VerseLocalizer` generalised to packs; credits generated from pack metadata; a CI test over packs), an honest list of what must improve (Hindi coverage 49/700, duplicated verses, daily sequence stability, voice install, search, fonts, attribution, Besant proofreading debt), what is known about other languages (leads only, not verified) and four decisions for the owner.
+
+**Facts found while researching:** the hindi-library project records Gandhi's *Anasakti Yoga* (Hindi Wikisource) as public domain in India, with unproofread text and 6 verses missing; its US status is unknown (not used). It also records a Ramcharitmanas with Hindi explanation (1925, tagged PD-1996 on Wikisource, not verified by me) which could become further Hinduism content later. English Wikisource states Besant's 4th edition was published before 1 January 1931, so it is public domain in the US.
+
+**No code or content changed this round.**
+
+### 2026-11-30 — Round AK (Hinduism languages, foundation 1 of 3: corpus plus translation packs)
+
+**Owner:** "you decide and start, but first tell me your ideas and approach, do the real research." Research and approach were given first (voices, US copyright for older Indian works, pack metadata); defaults taken are in `HINDUISM_MULTILANGUAGE_DESIGN.md` section 7.
+
+**Changed**
+| Piece | Detail |
+|---|---|
+| Data | `assets/gita/gita_reader.json` is replaced by `assets/gita/gita_corpus.json` (chapters, key, label, speaker, Sanskrit only; 206 KB) and one pack per translation in `assets/gita/tr/`: `en-besant-1922` (701 passages), `en-dailydivine` (49), `hi-dailydivine` (49), plus `index.json`. Each pack carries language, kind (translation or plain-words), title, translator, licence, credit, status, origin (public-domain-text or original-work), reviewer, priority. Built by `tools/build_gita_reader.py` (rewritten; idempotent) |
+| `TranslationResolver` (pure, `domain/`) | published packs only; every pack of the wanted language that covers the verse, in priority order; otherwise the English packs with `usedFallback = true`; English has no further fallback; `credits()` generated from the packs |
+| `TranslationRepository` | loads the packs listed in `index.json` once; a missing or damaged pack is skipped and logged, never fatal |
+| Reader | the screen resolves each passage through the resolver; a verse without the chosen language shows a plain note ("Hindi meaning not yet available for this verse. Showing English.") then the English; the credit footer is built from the packs, so it cannot drift from the data |
+| Models | `GitaPassage` no longer has `english`/`meaningEn`/`meaningHi`; new `TranslationPack`, `TranslationIndex` |
+| Tests | `GitaCorpusAndPacksTest` (replaces `GitaReaderDataTest`): 18 chapters, exact verse coverage, unique ids, Sanskrit everywhere; every pack key exists in the corpus; published packs need language, kind, origin, translator, licence, credit, title and (for original works) a reviewer; coverage is Besant 701, our packs 49 each with the same keys, none on 3.35. `TranslationResolverTest` (8 cases) |
+
+**Result for the user:** the reader looks the same in English; in Hindi, the 49 verses with a Hindi meaning show it and every other verse shows English with the note instead of nothing.
+
+**Next:** Round AL (daily verse and the Arnold rows read the same packs through the canonical key; the daily rotation chooses only verses that have the chosen language; today's pick is pinned so an update cannot change it mid-day); Round AM (voice: try a Sanskrit voice then Hindi, "install voice" action; in-reader search; per-pack attribution).
+
+**NOT verified:** none of this is a compile or a device run. The Kotlin that changed is the reader screen, view model and the new repository.
+
 ---
 
 ## What's Next (as of this session)

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Builds app/src/main/assets/gita/gita_reader.json: the whole Bhagavad Gita for the in-app reader.
+"""Builds the Gita corpus and its translation packs for the in-app reader (Round AK).
 
-Per passage: the Sanskrit, Annie Besant's English (1922, public domain), and, for the verses that have
-them, DailyDivine's own plain-words meanings in English and Hindi (reviewed by the project owner).
+  assets/gita/gita_corpus.json          chapters and passages: the key, label, speaker and the Sanskrit
+  assets/gita/tr/<pack id>.json         one translation per file: metadata (language, kind, translator,
+                                        licence, credit, status, origin, reviewer) and {key: text}
+  assets/gita/tr/index.json             the list of packs the app loads
+
+Packs: en-besant-1922 (Annie Besant's English, 1922, public domain, all verses), en-dailydivine and
+hi-dailydivine (DailyDivine's own plain-words meanings in English and Hindi, reviewed by the project owner,
+for the verses that have them). A new language is a new pack file; no code changes.
 
 Inputs
   tools/gita/besant_1922.json  (tools/gita/parse_besant.py, from English Wikisource, CC BY-SA 4.0)
@@ -16,7 +22,7 @@ that question is labelled "Introduction" (id 13.0) and later chapter-13 verses a
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'app', 'src', 'main', 'assets', 'gita', 'gita_reader.json')
+OUT_DIR = os.path.join(HERE, '..', 'app', 'src', 'main', 'assets', 'gita')
 besant = json.load(open(os.path.join(HERE, 'gita', 'besant_1922.json'), encoding='utf-8'))
 pilot = {r['ref']: r for r in json.load(open(os.path.join(HERE, 'gita', 'gita_pilot.json'), encoding='utf-8'))}
 dataset = {(int(x['chapter_number']), int(x['verse_number'])): x['text']
@@ -80,6 +86,7 @@ def sanskrit_of_verse(ch, n, reference_sa):
     return '\n'.join(h + ' ।' for h in halves[:-1]) + '\n' + halves[-1] + ' ॥'
 
 
+PACK_TEXT = {'en-besant-1922': {}, 'en-dailydivine': {}, 'hi-dailydivine': {}}
 chapters = []
 for ch in range(1, 19):
     title = title_case(besant['chapter_titles'][str(ch)])
@@ -101,28 +108,54 @@ for ch in range(1, 19):
             s_first = max(s_first, 1)
             pid = f'{ch}.{s_first}'
             label = f'Verse {s_first}' if s_first == s_last else f'Verses {s_first}\u2013{s_last}'
-        item = {'id': pid, 'label': label, 'sanskrit': nbsp_danda(sa), 'english': en}
+        item = {'id': pid, 'label': label, 'sanskrit': nbsp_danda(sa)}
+        PACK_TEXT['en-besant-1922'][pid] = en
         spk = (p.get('speaker_en') or '').strip()
         if spk:
             item['speaker'] = spk
         if len(p['nums']) == 1:
             row = pilot.get(f'{ch}.{first}')
             if row and f'{ch}.{first}' not in NO_OWN_MEANING:
-                item['meaningEn'] = row['english']
-                item['meaningHi'] = row['hindi']
+                PACK_TEXT['en-dailydivine'][pid] = row['english']
+                PACK_TEXT['hi-dailydivine'][pid] = row['hindi']
         passages.append(item)
     ids = [x['id'] for x in passages]
     assert len(ids) == len(set(ids)), f'duplicate ids in chapter {ch}'
     chapters.append({'number': ch, 'title': title, 'passages': passages})
 
-doc = {'version': 1,
-       'source': 'Sanskrit: public domain (github.com/gita/gita, Unlicense). English: Annie Besant, The Bhagavad-Gita, 4th ed. (1922), '
-                 'public domain; transcription English Wikisource "Bhagavad-Gita (Besant 4th)", CC BY-SA 4.0. '
-                 'Plain-words meanings: written for DailyDivine and reviewed by its author.',
-       'chapters': chapters}
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-with open(OUT, 'w', encoding='utf-8') as f:
-    json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
+PACK_META = {
+    'en-besant-1922': {
+        'language': 'en', 'kind': 'translation', 'title': 'Besant, 1922', 'translator': 'Annie Besant',
+        'origin': 'public-domain-text', 'priority': 10, 'reviewedBy': '',
+        'license': 'Translation: public domain (published 1922). Transcription: CC BY-SA 4.0, English Wikisource',
+        'credit': 'English translation: Annie Besant, The Bhagavad-Gita, 4th edition (1922), public domain; transcription from '
+                  'English Wikisource, "Bhagavad-Gita (Besant 4th)", licensed CC BY-SA 4.0.'},
+    'en-dailydivine': {
+        'language': 'en', 'kind': 'plain-words', 'title': 'In simple words', 'translator': 'DailyDivine',
+        'origin': 'original-work', 'priority': 20, 'reviewedBy': 'Project owner',
+        'license': 'Written for DailyDivine from the Sanskrit',
+        'credit': 'English plain-words meanings: written for DailyDivine from the Sanskrit and reviewed by its author.'},
+    'hi-dailydivine': {
+        'language': 'hi', 'kind': 'plain-words', 'title': 'In simple words', 'translator': 'DailyDivine',
+        'origin': 'original-work', 'priority': 20, 'reviewedBy': 'Project owner',
+        'license': 'Written for DailyDivine from the Sanskrit',
+        'credit': 'Hindi plain-words meanings: written for DailyDivine from the Sanskrit and reviewed by its author.'},
+}
+corpus = {'version': 2,
+          'source': 'Sanskrit: public domain (github.com/gita/gita, Unlicense; only the Sanskrit text is used). '
+                    'Verse numbering: the standard 700-verse numbering; "13.0" is Arjuna\'s question that opens chapter 13.',
+          'chapters': chapters}
+os.makedirs(os.path.join(OUT_DIR, 'tr'), exist_ok=True)
+def dump(path, obj):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+dump(os.path.join(OUT_DIR, 'gita_corpus.json'), corpus)
+for pid, verses in PACK_TEXT.items():
+    meta = dict(PACK_META[pid])
+    dump(os.path.join(OUT_DIR, 'tr', pid + '.json'), {'id': pid, 'status': 'published', **meta, 'verses': verses})
+dump(os.path.join(OUT_DIR, 'tr', 'index.json'), {'packs': list(PACK_TEXT)})
+old = os.path.join(OUT_DIR, 'gita_reader.json')
+if os.path.exists(old):
+    os.remove(old)  # replaced by the corpus plus packs
 n_pass = sum(len(c['passages']) for c in chapters)
-n_own = sum(1 for c in chapters for p in c['passages'] if 'meaningEn' in p)
-print(f'{n_pass} passages in 18 chapters; {n_own} with our own meanings; {os.path.getsize(OUT) // 1024} KB -> {OUT}')
+print(f'{n_pass} passages in 18 chapters; packs: ' + ', '.join(f'{k} {len(v)}' for k, v in PACK_TEXT.items()))

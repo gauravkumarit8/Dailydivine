@@ -3,8 +3,10 @@ package com.dailydivine.app.ui.gita
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dailydivine.app.data.content.GitaBook
+import com.dailydivine.app.data.content.TranslationPack
 import com.dailydivine.app.data.local.datastore.UserPreferences
 import com.dailydivine.app.data.repository.GitaReaderRepository
+import com.dailydivine.app.data.repository.TranslationRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -18,19 +20,23 @@ import javax.inject.Inject
 data class GitaReaderUiState(
     val loading: Boolean = true,
     val book: GitaBook = GitaBook(),
+    val packs: List<TranslationPack> = emptyList(),
     val languageCode: String = "en"
 )
 
 @HiltViewModel
 class GitaReaderViewModel @Inject constructor(
     repository: GitaReaderRepository,
+    translations: TranslationRepository,
     userPreferences: UserPreferences
 ) : ViewModel() {
 
-    /** The book plus the verse language chosen in Settings (Hindi shows the Hindi plain-words meaning where it exists). */
+    /** The corpus, the translation packs and the verse language chosen in Settings. */
     val state: StateFlow<GitaReaderUiState> = combine(
         flow { emit(repository.book()) },
+        flow { emit(translations.packs()) },
         userPreferences.state.map { it.languageCode }.distinctUntilChanged()
-    ) { book, language -> GitaReaderUiState(loading = false, book = book, languageCode = language) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), GitaReaderUiState())
+    ) { book, packs, language ->
+        GitaReaderUiState(loading = false, book = book, packs = packs, languageCode = language)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), GitaReaderUiState())
 }

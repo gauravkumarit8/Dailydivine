@@ -9,7 +9,7 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Loads the Gita reader file from the app's assets once and keeps it in memory (about 330 KB of text). */
+/** Loads the Gita corpus (chapters and Sanskrit, about 200 KB) from the app's assets once and keeps it in memory. Translations are loaded separately by TranslationRepository. */
 @Singleton
 class GitaReaderRepository @Inject constructor(@ApplicationContext private val context: Context) {
     @Volatile private var cached: GitaBook? = null
@@ -22,6 +22,6 @@ class GitaReaderRepository @Inject constructor(@ApplicationContext private val c
     }
 
     companion object {
-        const val ASSET = "gita/gita_reader.json"
+        const val ASSET = "gita/gita_corpus.json"
     }
 }

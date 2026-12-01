@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -40,22 +41,24 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.dailydivine.app.data.content.GitaChapter
 import com.dailydivine.app.data.content.GitaPassage
+import com.dailydivine.app.data.content.TranslationPack
+import com.dailydivine.app.domain.TranslationResolver
+import java.util.Locale
 import com.dailydivine.app.ui.theme.VerseTextStyle
 
-private const val CREDITS =
-    "Sanskrit: public domain. English: Annie Besant, The Bhagavad-Gita, 4th edition (1922), public domain; " +
-        "transcription from English Wikisource, \"Bhagavad-Gita (Besant 4th)\", CC BY-SA 4.0. " +
-        "\"In simple words\": written for DailyDivine."
-
 /**
- * The whole Bhagavad Gita: 18 chapters, every verse in Sanskrit with Besant's English, and DailyDivine's own
- * plain-words meaning (English, or Hindi when Hindi is chosen in Settings) for the verses that have one.
+ * The whole Bhagavad Gita: 18 chapters, every verse in Sanskrit, with the translations of the language chosen in
+ * Settings. Where that language has no text for a verse, English is shown with a plain note (see TranslationResolver).
+ * The credits at the end are built from the translation packs themselves.
  */
 @Composable
 fun GitaReaderScreen(onBack: () -> Unit, viewModel: GitaReaderViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsState()
     var chapterNumber by rememberSaveable { mutableStateOf<Int?>(null) }
     val chapter = state.book.chapters.firstOrNull { it.number == chapterNumber }
+    val credits = remember(state.packs) {
+        "Sanskrit: public domain (text from github.com/gita/gita). " + TranslationResolver.credits(state.packs).joinToString(" ")
+    }
 
     // Back from a chapter returns to the chapter list; back from the list leaves the reader.
     BackHandler(enabled = chapter != null) { chapterNumber = null }
@@ -78,14 +81,14 @@ fun GitaReaderScreen(onBack: () -> Unit, viewModel: GitaReaderViewModel = hiltVi
                 "The Gita could not be loaded. Please reinstall the app, and let us know if it keeps happening.",
                 style = MaterialTheme.typography.bodyLarge
             )
-            chapter == null -> ChapterList(state.book.chapters, onOpen = { chapterNumber = it.number })
-            else -> ChapterView(chapter, state.languageCode)
+            chapter == null -> ChapterList(state.book.chapters, credits, onOpen = { chapterNumber = it.number })
+            else -> ChapterView(chapter, state.languageCode, state.packs, credits)
         }
     }
 }
 
 @Composable
-private fun ChapterList(chapters: List<GitaChapter>, onOpen: (GitaChapter) -> Unit) {
+private fun ChapterList(chapters: List<GitaChapter>, credits: String, onOpen: (GitaChapter) -> Unit) {
     LazyColumn(contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items(chapters, key = { it.number }) { chapter ->
             Card(
@@ -104,23 +107,22 @@ private fun ChapterList(chapters: List<GitaChapter>, onOpen: (GitaChapter) -> Un
                 }
             }
         }
-        item { Text(CREDITS, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        item { Text(credits, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 
 @Composable
-private fun ChapterView(chapter: GitaChapter, languageCode: String) {
+private fun ChapterView(chapter: GitaChapter, languageCode: String, packs: List<TranslationPack>, credits: String) {
     LazyColumn(contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Text(chapter.title, style = MaterialTheme.typography.titleLarge) }
-        items(chapter.passages, key = { it.id }) { passage -> PassageCard(passage, languageCode) }
-        item { Text(CREDITS, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        items(chapter.passages, key = { it.id }) { passage -> PassageCard(passage, languageCode, packs) }
+        item { Text(credits, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 
 @Composable
-private fun PassageCard(passage: GitaPassage, languageCode: String) {
-    // Hindi readers see the Hindi plain-words meaning; everyone else the English one.
-    val plainWords = if (languageCode == "hi") passage.meaningHi ?: passage.meaningEn else passage.meaningEn
+private fun PassageCard(passage: GitaPassage, languageCode: String, packs: List<TranslationPack>) {
+    val resolution = remember(passage.id, languageCode, packs) { TranslationResolver.resolve(passage.id, languageCode, packs) }
     Card(modifier = Modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
         Column(Modifier.padding(16.dp)) {
             Text(passage.label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -129,12 +131,26 @@ private fun PassageCard(passage: GitaPassage, languageCode: String) {
             }
             Spacer(Modifier.height(8.dp))
             Text(passage.sanskrit, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(10.dp))
-            Text(passage.english, style = VerseTextStyle)
-            if (!plainWords.isNullOrBlank()) {
-                Spacer(Modifier.height(12.dp))
-                Text("In simple words", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(plainWords, style = MaterialTheme.typography.bodyLarge)
+            if (resolution.usedFallback) {
+                // Never a blank, never a silent switch: say which language is missing and what is shown instead.
+                val languageName = Locale.forLanguageTag(languageCode).getDisplayLanguage(Locale.ENGLISH)
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    "$languageName meaning not yet available for this verse. Showing English.",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontStyle = FontStyle.Italic,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            resolution.items.forEach { item ->
+                Spacer(Modifier.height(10.dp))
+                if (item.kind == "plain-words") {
+                    Text(item.title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(item.text, style = MaterialTheme.typography.bodyLarge)
+                } else {
+                    Text(item.title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(item.text, style = VerseTextStyle)
+                }
             }
         }
     }
