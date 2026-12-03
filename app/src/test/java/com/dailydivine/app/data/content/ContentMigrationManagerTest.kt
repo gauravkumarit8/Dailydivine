@@ -5,6 +5,7 @@ import com.dailydivine.app.data.local.dao.ContentVersionDao
 import com.dailydivine.app.data.local.dao.VerseDao
 import com.dailydivine.app.data.local.entity.Category
 import com.dailydivine.app.data.local.entity.ContentVersion
+import com.dailydivine.app.data.local.entity.DayRef
 import com.dailydivine.app.data.local.entity.Verse
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
@@ -32,6 +33,8 @@ class ContentMigrationManagerTest {
         override fun searchVerses(religionId: Int, query: String): Flow<List<Verse>> = throw NotImplementedError()
         override suspend fun getRandomVerse(religionId: Int): Verse? = null
         override suspend fun getVerseCount(religionId: Int): Int = stored.size
+        override suspend fun getDayRefs(religionId: Int): List<DayRef> =
+            stored.values.filter { it.religionId == religionId }.sortedBy { it.dayNumber }.map { DayRef(it.dayNumber, it.sourceReference) }
         override suspend fun insertAll(verses: List<Verse>) {
             insertAllCallCount++
             lastInsertedBatch = verses

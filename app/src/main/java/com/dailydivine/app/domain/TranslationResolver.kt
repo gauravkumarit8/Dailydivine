@@ -34,6 +34,20 @@ object TranslationResolver {
         return Resolution(inLanguage(FALLBACK_LANGUAGE), usedFallback = true)
     }
 
+    /**
+     * The text of [keys] (one verse, or a passage of several consecutive verses) in [language], or null if no
+     * published pack of that language covers ALL of them. Several verses are joined by a line break. Used by the
+     * daily verse, so a passage is never shown with only part of its meaning.
+     */
+    fun textFor(keys: List<String>, language: String, packs: List<TranslationPack>): String? {
+        if (keys.isEmpty()) return null
+        val pack = packs
+            .filter { it.status == PUBLISHED && it.language == language }
+            .sortedBy { it.priority }
+            .firstOrNull { p -> keys.all { !p.verses[it].isNullOrBlank() } } ?: return null
+        return keys.joinToString("\n") { pack.verses.getValue(it) }
+    }
+
     /** The credit lines of every published pack: English first, then by priority. Generated from the packs, so it cannot drift. */
     fun credits(packs: List<TranslationPack>): List<String> =
         packs.filter { it.status == PUBLISHED && it.credit.isNotBlank() }

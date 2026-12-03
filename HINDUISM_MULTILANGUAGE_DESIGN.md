@@ -76,3 +76,10 @@ Research that shaped this:
 - **Voices.** Google's speech service lists Hindi, Gujarati, Kannada, Malayalam, Marathi, Tamil, Telugu, Bengali (India), Odia, Punjabi, Urdu and others; one list also shows Sanskrit, but it does not say whether that is for reading text aloud or for recognising speech. Voice data has to be installed per language. So the app asks the phone at run time (try a Sanskrit voice, then a Hindi voice) and must help the user install a missing voice (Round AM).
 - **US copyright for older Indian works.** The URAA (1996) restored US copyright for foreign works from Berne/WTO countries that were still protected in their home country on 1 January 1996, for 95 years from first publication; works published before 1 January 1931 are never affected. Gandhi died in 1948 and India's term then ran at least to 1998, so a 1949 Hindi edition was protected on the URAA date and is likely protected in the US until 2044; its unnamed translator may have rights of their own. Besant (1922) is safe in the US. This is my reading of the sources, not legal advice.
 - **Why not a bigger framework.** Scripture apps use OSIS/USX/SWORD-style modules with per-module licence metadata. For one tradition and a handful of translations, a small JSON pack with the same kind of metadata gives the same safety (licence, credit, review status) without the weight.
+
+## 8. Status
+- Round AK (done): corpus plus translation packs, resolver with English fallback, reader on packs, credits from packs, tests.
+- Round AL (done): the daily verse and the Arnold passages read the same packs through the Gita key (`GitaRefs`); the rotation offers only rows that have the chosen language (`DailyRotation`, 54 of 95 rows in Hindi, each verse set once); today's pick is pinned; a localized Arnold row takes the plain "Bhagavad Gita x.y" reference so the credit names the right author; the old overlay file and its code are gone; `LanguageSupport` is checked against the packs by a test.
+- Round AM (next): voice (try a Sanskrit voice, then Hindi; an "install voice" action), in-reader search, per-pack attribution names.
+- Then: Hindi growth in reviewed batches of about 45 verses.
+

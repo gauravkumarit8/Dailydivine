@@ -37,6 +37,10 @@ data class UserPrefsState(
     val milestonesEnabled: Boolean = true,
     val lastMilestoneDays: Int = 0, // highest milestone already celebrated, so each fires once
     val themeMode: String = "system", // "system" | "light" | "dark" (see ThemeMode)
+    // Today's daily verse is pinned: "<epochDay>|<religionId>|<language>" plus the chosen row's id, so an app update
+    // (a longer verse list) can never change the verse in the middle of a day.
+    val dailyPinKey: String = "",
+    val dailyPinVerseId: Int = 0,
     val ttsRate: Float = 1.0f,      // F012-R06 voice speed: 0.75 slow, 1.0 normal, 1.25 fast
     // Daily wallpaper (new feature): OFF by default, so nothing ever changes without consent.
     val wallpaperTarget: String = "OFF",          // OFF | HOME | LOCK | BOTH
@@ -72,6 +76,8 @@ class UserPreferences @Inject constructor(@ApplicationContext private val contex
         val LAST_MILESTONE_DAYS = intPreferencesKey("last_milestone_days")
         val TTS_RATE = floatPreferencesKey("tts_rate")
         val THEME_MODE = stringPreferencesKey("theme_mode")
+        val DAILY_PIN_KEY = stringPreferencesKey("daily_pin_key")
+        val DAILY_PIN_VERSE_ID = intPreferencesKey("daily_pin_verse_id")
         val WALLPAPER_TARGET = stringPreferencesKey("wallpaper_target")
         val WALLPAPER_USE_CUSTOM = booleanPreferencesKey("wallpaper_use_custom")
         val WALLPAPER_HOUR = intPreferencesKey("wallpaper_hour")
@@ -99,6 +105,8 @@ class UserPreferences @Inject constructor(@ApplicationContext private val contex
             milestonesEnabled = prefs[Keys.MILESTONES_ENABLED] ?: true,
             lastMilestoneDays = prefs[Keys.LAST_MILESTONE_DAYS] ?: 0,
             themeMode = ThemeMode.normalize(prefs[Keys.THEME_MODE]),
+            dailyPinKey = prefs[Keys.DAILY_PIN_KEY] ?: "",
+            dailyPinVerseId = prefs[Keys.DAILY_PIN_VERSE_ID] ?: 0,
             ttsRate = prefs[Keys.TTS_RATE] ?: 1.0f,
             wallpaperTarget = prefs[Keys.WALLPAPER_TARGET] ?: "OFF",
             wallpaperUseCustom = prefs[Keys.WALLPAPER_USE_CUSTOM] ?: false,
@@ -161,6 +169,13 @@ class UserPreferences @Inject constructor(@ApplicationContext private val contex
     suspend fun setLastVerseNotifEpochDay(day: Long) { context.dataStore.edit { it[Keys.LAST_VERSE_NOTIF_EPOCH_DAY] = day } }
     suspend fun setLastStreakNotifEpochDay(day: Long) { context.dataStore.edit { it[Keys.LAST_STREAK_NOTIF_EPOCH_DAY] = day } }
     suspend fun setWallpaperLastEpochDay(day: Long) { context.dataStore.edit { it[Keys.WALLPAPER_LAST_EPOCH_DAY] = day } }
+
+    suspend fun setDailyPin(key: String, verseId: Int) {
+        context.dataStore.edit {
+            it[Keys.DAILY_PIN_KEY] = key
+            it[Keys.DAILY_PIN_VERSE_ID] = verseId
+        }
+    }
 
     suspend fun setThemeMode(mode: String) {
         context.dataStore.edit { it[Keys.THEME_MODE] = ThemeMode.normalize(mode) }

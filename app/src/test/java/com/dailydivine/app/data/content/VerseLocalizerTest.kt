@@ -1,66 +1,37 @@
 package com.dailydivine.app.data.content
 
 import com.dailydivine.app.data.local.entity.Verse
-import com.dailydivine.app.domain.DailyVerseSelector
-import com.dailydivine.app.util.LanguageSupport
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VerseLocalizerTest {
-    private val verse = Verse(
-        id = 1147, religionId = 1, categoryId = 113, dayNumber = 47,
-        originalText = "sanskrit", translatedText = "English text", sourceReference = "Bhagavad Gita 2.66",
-        languageCode = "en"
+    private val arnold = Verse(
+        id = 1101, religionId = 1, categoryId = 111, dayNumber = 1,
+        originalText = "sanskrit", translatedText = "Never the spirit was born",
+        sourceReference = "The Song Celestial, Ch. II (Arnold, 1885) \u00B7 Gita 2.20", languageCode = "en"
     )
 
-    @Test fun `a translation replaces the text and the language`() {
-        val out = VerseLocalizer.apply(verse, "hi", OverlayVerse(1147, 47, "हिन्दी पाठ"))
-        assertEquals("हिन्दी पाठ", out.translatedText)
+    @Test fun `a translation replaces the text and the language and keeps the verse identity`() {
+        val out = VerseLocalizer.apply(arnold, "hi", "\u0939\u093F\u0928\u094D\u0926\u0940 \u092A\u093E\u0920")
+        assertEquals("\u0939\u093F\u0928\u094D\u0926\u0940 \u092A\u093E\u0920", out.translatedText)
         assertEquals("hi", out.languageCode)
-        // Everything else, in particular the id the streaks, favourites and journal point at, is unchanged.
-        assertEquals(verse.id, out.id)
+        // What streaks, favourites and the journal point at, and the Sanskrit, are untouched.
+        assertEquals(1101, out.id)
         assertEquals("sanskrit", out.originalText)
-        assertEquals("Bhagavad Gita 2.66", out.sourceReference)
     }
 
-    @Test fun `a verse without a translation stays exactly as it was`() {
-        assertSame(verse, VerseLocalizer.apply(verse, "hi", null))
+    @Test fun `with a reference the credit line names the right author`() {
+        val out = VerseLocalizer.apply(arnold, "hi", "text", "Bhagavad Gita 2.20")
+        assertEquals("Bhagavad Gita 2.20", out.sourceReference)
     }
 
-    @Test fun `a blank translation never blanks the screen`() {
-        assertSame(verse, VerseLocalizer.apply(verse, "hi", OverlayVerse(1147, 47, "  ")))
+    @Test fun `without a reference the reference line is kept`() {
+        assertEquals(arnold.sourceReference, VerseLocalizer.apply(arnold, "hi", "text").sourceReference)
     }
 
-    @Test fun `consecutive day numbers form a range`() {
-        val ov = listOf(OverlayVerse(3, 49, "c"), OverlayVerse(1, 47, "a"), OverlayVerse(2, 48, "b"))
-        assertEquals(47..49, VerseLocalizer.rangeOf(ov))
-    }
-
-    @Test fun `a gap or an empty overlay gives no range`() {
-        assertNull(VerseLocalizer.rangeOf(emptyList()))
-        assertNull(VerseLocalizer.rangeOf(listOf(OverlayVerse(1, 47, "a"), OverlayVerse(2, 49, "b"))))
-    }
-
-    @Test fun `the daily block cycles through its own verses and never leaves them`() {
-        val seen = (0L..120L).map { DailyVerseSelector.dayNumberInBlock(it, 47, 49) }
-        assertEquals(47, seen.first())
-        assertEquals(95, seen[48])
-        assertEquals(47, seen[49]) // wraps after 49 days
-        assertTrue(seen.all { it in 47..95 })
-        // a clock set before the install date must still land inside the block
-        assertTrue(DailyVerseSelector.dayNumberInBlock(-5L, 47, 49) in 47..95)
-    }
-
-    @Test fun `Hindi is offered for Hinduism only`() {
-        assertTrue(LanguageSupport.isAvailable(1, "hi"))
-        assertFalse(LanguageSupport.isAvailable(2, "hi"))
-        assertFalse(LanguageSupport.isAvailable(null, "hi"))
-        assertTrue(LanguageSupport.isAvailable(2, "en"))
-        assertEquals(listOf("en", "hi"), LanguageSupport.optionsFor(1).map { it.second })
-        assertEquals(listOf("en"), LanguageSupport.optionsFor(2).map { it.second })
+    @Test fun `no text or blank text leaves the verse exactly as it was`() {
+        assertSame(arnold, VerseLocalizer.apply(arnold, "hi", null, "Bhagavad Gita 2.20"))
+        assertSame(arnold, VerseLocalizer.apply(arnold, "hi", "   ", "Bhagavad Gita 2.20"))
     }
 }

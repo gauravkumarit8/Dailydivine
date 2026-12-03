@@ -1537,6 +1537,28 @@ The owner asked for a plan to fill the content gaps after the strict review. Add
 
 **NOT verified:** none of this is a compile or a device run. The Kotlin that changed is the reader screen, view model and the new repository.
 
+### 2026-12-02 — Round AL (Hinduism languages, foundation 2 of 3: the daily verse on the same packs)
+
+**Includes Round AK** (the owner had not yet applied it; this zip is a superset).
+
+| Piece | Detail |
+|---|---|
+| `GitaRefs` (pure) | the Gita key(s) of any Hinduism row from its reference line: "Bhagavad Gita 2.47" -> [2.47]; "... (Arnold, 1885) · Gita 2.47-48" -> [2.47, 2.48]; `referenceOf(keys)` rebuilds a plain "Bhagavad Gita 2.47-48" |
+| `TranslationResolver.textFor(keys, lang, packs)` | the text of one verse or a whole passage in a language; null unless a published pack covers ALL the verses (no partial meaning); several verses joined by a line break; lowest priority number wins |
+| `VerseLocalizer` (rewritten) | no overlay file any more: looks the row's keys up in the packs (`TranslationPackLoader`, loaded once). When a pack covers the row the text, the language AND the reference line change, so an Arnold passage shown with DailyDivine's Hindi no longer says "The Song Celestial (Arnold, 1885)" underneath |
+| `DailyRotation` (pure) | English: every row (exactly the old `day mod total` sequence, proved by a test, so English readers see no shift). Another language: only rows whose verses all have that language, each verse set once (earlier day wins); if none qualify, every row. With today's data Hindi offers **54 of 95** rows (37 Gita + 17 Arnold passages) instead of 49 |
+| Pinned pick | DataStore keys `daily_pin_key` ("epochDay\|religionId\|language") and `daily_pin_verse_id`; `VerseRepository.getDailyVerse` returns today's pinned row if the key matches, otherwise picks, pins and returns. An update can no longer change the verse in the middle of a day (notification, wallpaper and Home stay the same); changing language or tradition re-picks |
+| Room | new query `VerseDao.getDayRefs(religionId)` returning `DayRef(dayNumber, sourceReference)` (no schema change, no migration); `FakeVerseDao` updated |
+| `LanguageSupport` | the options are a small registry (`PACK_LANGUAGES`, Hinduism -> hi) checked against the packs by `LanguageSupportMatchesPacksTest`; add a code only with its pack |
+| Removed | `assets/content_overlays/hinduism_hi.json`, `OverlayVerse`/`OverlayFile`/`rangeOf`/`dailyRange`, `DailyVerseSelector.dayNumberInBlock`, the overlay writing in `tools/build_hinduism_gita.py` |
+| Tests | `GitaRefsTest` (6), `DailyRotationTest` (9), 4 new `TranslationResolverTest` cases, `VerseLocalizerTest` (4, rewritten), `HinduismRotationRealDataTest` (4, real rows and packs), `LanguageSupportMatchesPacksTest` (2) |
+
+**Behaviour changes the owner will notice:** Hindi readers get 54 distinct days instead of 49 before it repeats; the daily verse can no longer change after an update on the same day.
+
+**Known limits:** a row's pin is by row id, so deleting a row from a future content file simply re-picks; the Hindi rotation still has only 54 days (Hindi coverage is the limiting factor); search does not look at pack text yet (Round AM).
+
+**NOT verified:** none of this is a compile or a device run. The Room query returning a plain data class (`DayRef`) and the new DataStore keys are the parts most worth watching in CI.
+
 ---
 
 ## What's Next (as of this session)

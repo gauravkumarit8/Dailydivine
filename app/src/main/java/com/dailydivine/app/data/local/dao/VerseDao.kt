@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.dailydivine.app.data.local.entity.DayRef
 import com.dailydivine.app.data.local.entity.Verse
 import kotlinx.coroutines.flow.Flow
 
@@ -28,6 +29,10 @@ interface VerseDao {
 
     @Query("SELECT * FROM verses WHERE religionId = :religionId ORDER BY RANDOM() LIMIT 1")
     suspend fun getRandomVerse(religionId: Int): Verse?
+
+    /** Day number and reference of every row of a tradition: what the daily rotation needs, without loading the texts. */
+    @Query("SELECT dayNumber, sourceReference FROM verses WHERE religionId = :religionId ORDER BY dayNumber")
+    suspend fun getDayRefs(religionId: Int): List<DayRef>
 
     @Query("SELECT COUNT(*) FROM verses WHERE religionId = :religionId")
     suspend fun getVerseCount(religionId: Int): Int
