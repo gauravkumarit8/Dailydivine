@@ -1,5 +1,6 @@
 package com.dailydivine.app.ui.home
 
+import com.dailydivine.app.audio.VoiceSettings
 import com.dailydivine.app.ui.components.PoemText
 import com.dailydivine.app.util.VerseAttribution
 import com.dailydivine.app.util.ShareFormat
@@ -73,6 +74,20 @@ fun HomeScreen(
             android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_LONG).show()
             viewModel.clearTtsMessage()
         }
+    }
+    state.voiceHelp?.let { help ->
+        AlertDialog(
+            onDismissRequest = viewModel::clearVoiceHelp,
+            title = { Text(help.title) },
+            text = { Text(help.message) },
+            confirmButton = {
+                TextButton(onClick = {
+                    VoiceSettings.open(context)
+                    viewModel.clearVoiceHelp()
+                }) { Text("Open settings") }
+            },
+            dismissButton = { TextButton(onClick = viewModel::clearVoiceHelp) { Text("Not now") } }
+        )
     }
     LaunchedEffect(autoRead, state.dailyVerse != null) {
         if (autoRead && state.dailyVerse != null) viewModel.autoRead()

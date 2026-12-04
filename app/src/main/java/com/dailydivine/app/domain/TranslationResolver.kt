@@ -3,7 +3,7 @@ package com.dailydivine.app.domain
 import com.dailydivine.app.data.content.TranslationPack
 
 /** One piece of translation text ready to show, with the pack it came from. */
-data class ResolvedTranslation(val packId: String, val kind: String, val title: String, val text: String)
+data class ResolvedTranslation(val packId: String, val kind: String, val title: String, val translator: String, val text: String)
 
 /** [usedFallback] is true when the wanted language had no text for the verse and English is shown instead. */
 data class Resolution(val items: List<ResolvedTranslation>, val usedFallback: Boolean)
@@ -27,7 +27,7 @@ object TranslationResolver {
             published
                 .filter { it.language == lang && !it.verses[key].isNullOrBlank() }
                 .sortedBy { it.priority }
-                .map { ResolvedTranslation(it.id, it.kind, it.title, it.verses.getValue(key)) }
+                .map { ResolvedTranslation(it.id, it.kind, it.title, it.translator, it.verses.getValue(key)) }
 
         val own = inLanguage(language)
         if (own.isNotEmpty() || language == FALLBACK_LANGUAGE) return Resolution(own, usedFallback = false)

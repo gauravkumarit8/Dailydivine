@@ -42,6 +42,9 @@ import java.time.LocalDate
 import java.util.Locale
 import javax.inject.Inject
 
+/** A dialog that explains a missing voice and offers to open the phone's voice settings. */
+data class VoiceHelp(val title: String, val message: String)
+
 data class HomeUiState(
     val religion: ReligionMeta? = null,
     val dailyVerse: DailyVerse? = null,
@@ -54,7 +57,9 @@ data class HomeUiState(
     val reflection: String = "",
     val mood: String? = null,
     /** One-shot message for the UI (e.g. no TTS voice installed); cleared after it is shown. */
-    val ttsMessage: String? = null
+    val ttsMessage: String? = null,
+    /** Shown as a dialog with an "Open settings" button when a voice is missing; cleared when closed. */
+    val voiceHelp: VoiceHelp? = null
 )
 
 @HiltViewModel
@@ -77,6 +82,7 @@ class HomeViewModel @Inject constructor(
     @Volatile private var ttsReady = false
     // Declared above init on purpose (see the ORDER MATTERS note below).
     private var autoReadDone = false
+    private var sanskritHintShown = false // the "Sanskrit was skipped" dialog is shown once, not on every Listen
 
     private val shareImageGenerator = ShareImageGenerator(appContext)
 
@@ -248,14 +254,37 @@ class HomeViewModel @Inject constructor(
                 rate = rate,
                 onDone = { _uiState.value = _uiState.value.copy(isSpeaking = false) }
             )
-            if (result != SpeakResult.STARTED) {
-                _uiState.value = _uiState.value.copy(
-                    isSpeaking = false,
-                    ttsMessage = when (result) {
-                        SpeakResult.ENGINE_NOT_READY -> "The voice is still starting. Try again in a moment."
-                        else -> "No voice is installed for this language. Add one in your phone's text-to-speech settings."
+            when (result) {
+                SpeakResult.STARTED -> Unit
+                SpeakResult.SANSKRIT_SKIPPED -> {
+                    // The meaning IS being read; only the Sanskrit part had no voice. Say so once.
+                    if (!sanskritHintShown) {
+                        sanskritHintShown = true
+                        _uiState.value = _uiState.value.copy(
+                            voiceHelp = VoiceHelp(
+                                title = "Install the Hindi voice to hear the Sanskrit",
+                                message = "The meaning is being read, but your phone has no Sanskrit or Hindi voice, so the Sanskrit was skipped. " +
+                                    "The app reads Sanskrit with a Hindi voice when there is no Sanskrit one. " +
+                                    "Open the text-to-speech settings and download the Hindi voice data."
+                            )
+                        )
                     }
+                }
+                SpeakResult.ENGINE_NOT_READY -> _uiState.value = _uiState.value.copy(
+                    isSpeaking = false,
+                    ttsMessage = "The voice is still starting. Try again in a moment."
                 )
+                SpeakResult.LANGUAGE_UNAVAILABLE -> {
+                    val language = Locale.forLanguageTag(verse.languageCode).getDisplayLanguage(Locale.ENGLISH).ifBlank { "this language" }
+                    _uiState.value = _uiState.value.copy(
+                        isSpeaking = false,
+                        voiceHelp = VoiceHelp(
+                            title = "Install the $language voice",
+                            message = "Your phone has no $language voice yet, so nothing can be read aloud. " +
+                                "Open the text-to-speech settings and download the $language voice data."
+                        )
+                    )
+                }
             }
         }
     }
@@ -271,6 +300,10 @@ class HomeViewModel @Inject constructor(
             while (!ttsReady && waited < 5000) { delay(100); waited += 100 }
             if (!_uiState.value.isSpeaking) togglePlayVerse()
         }
+    }
+
+    fun clearVoiceHelp() {
+        _uiState.value = _uiState.value.copy(voiceHelp = null)
     }
 
     fun clearTtsMessage() {

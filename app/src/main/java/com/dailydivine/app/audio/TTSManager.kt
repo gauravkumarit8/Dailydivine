@@ -10,7 +10,7 @@ import java.util.Locale
 /** F005: wraps Android's native TextToSpeech engine (works fully offline,
  *  per F005-R05, once the device's language voice data is installed). */
 /** Outcome of [TTSManager.speak]: the UI must be able to tell the user WHY nothing played. */
-enum class SpeakResult { STARTED, ENGINE_NOT_READY, LANGUAGE_UNAVAILABLE }
+enum class SpeakResult { STARTED, SANSKRIT_SKIPPED, ENGINE_NOT_READY, LANGUAGE_UNAVAILABLE }
 
 class TTSManager(private val context: Context) {
 
@@ -79,11 +79,14 @@ class TTSManager(private val context: Context) {
     ): SpeakResult {
         val engine = tts
         if (!isInitialized || engine == null) return SpeakResult.ENGINE_NOT_READY
-        val withLocales = parts.filter { it.text.isNotBlank() }.map { it.text to Locale.forLanguageTag(it.languageTag) }
-        if (withLocales.isEmpty()) return SpeakResult.LANGUAGE_UNAVAILABLE
         fun playable(locale: Locale) = engine.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE
-        if (!playable(withLocales.last().second)) return SpeakResult.LANGUAGE_UNAVAILABLE
-        val toPlay = withLocales.filter { playable(it.second) }
+        // Each part uses the first of its candidate voices that the phone has (Sanskrit, else Hindi).
+        val resolved: List<Pair<String, Locale?>> = parts.filter { it.text.isNotBlank() }.map { part ->
+            part.text to part.candidates().map { Locale.forLanguageTag(it) }.firstOrNull { playable(it) }
+        }
+        if (resolved.isEmpty() || resolved.last().second == null) return SpeakResult.LANGUAGE_UNAVAILABLE
+        val toPlay: List<Pair<String, Locale>> = resolved.mapNotNull { (text, locale) -> locale?.let { text to it } }
+        val skipped = toPlay.size < resolved.size
         generation++
         mainHandler.removeCallbacksAndMessages(null)
         queue = toPlay
@@ -92,7 +95,7 @@ class TTSManager(private val context: Context) {
         engine.setSpeechRate(rate)
         engine.setPitch(pitch)
         playPart(0, generation)
-        return SpeakResult.STARTED
+        return if (skipped) SpeakResult.SANSKRIT_SKIPPED else SpeakResult.STARTED
     }
 
     private var pauseBetweenMs = 700L

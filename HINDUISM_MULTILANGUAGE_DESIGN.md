@@ -80,6 +80,5 @@ Research that shaped this:
 ## 8. Status
 - Round AK (done): corpus plus translation packs, resolver with English fallback, reader on packs, credits from packs, tests.
 - Round AL (done): the daily verse and the Arnold passages read the same packs through the Gita key (`GitaRefs`); the rotation offers only rows that have the chosen language (`DailyRotation`, 54 of 95 rows in Hindi, each verse set once); today's pick is pinned; a localized Arnold row takes the plain "Bhagavad Gita x.y" reference so the credit names the right author; the old overlay file and its code are gone; `LanguageSupport` is checked against the packs by a test.
-- Round AM (next): voice (try a Sanskrit voice, then Hindi; an "install voice" action), in-reader search, per-pack attribution names.
-- Then: Hindi growth in reviewed batches of about 45 verses.
-
+- Round AM (done): voice chain (a Sanskrit voice, then Hindi) with an "Open settings" dialog when a voice is missing; search inside the reader; the translator named on plain-words texts.
+- Next: Hindi growth in reviewed batches of about 45 verses (the real limit), then other languages one legal source at a time.

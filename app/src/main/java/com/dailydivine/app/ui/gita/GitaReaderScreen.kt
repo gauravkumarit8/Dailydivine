@@ -23,6 +23,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +43,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.dailydivine.app.data.content.GitaChapter
 import com.dailydivine.app.data.content.GitaPassage
 import com.dailydivine.app.data.content.TranslationPack
+import com.dailydivine.app.domain.GitaSearch
 import com.dailydivine.app.domain.TranslationResolver
 import java.util.Locale
 import com.dailydivine.app.ui.theme.VerseTextStyle
@@ -81,8 +83,44 @@ fun GitaReaderScreen(onBack: () -> Unit, viewModel: GitaReaderViewModel = hiltVi
                 "The Gita could not be loaded. Please reinstall the app, and let us know if it keeps happening.",
                 style = MaterialTheme.typography.bodyLarge
             )
-            chapter == null -> ChapterList(state.book.chapters, credits, onOpen = { chapterNumber = it.number })
+            chapter == null -> ReaderHome(state, credits, onOpen = { chapterNumber = it.number })
             else -> ChapterView(chapter, state.languageCode, state.packs, credits)
+        }
+    }
+}
+
+/** The chapter list, with a search box above it: typing replaces the list by the matching verses. */
+@Composable
+private fun ReaderHome(state: GitaReaderUiState, credits: String, onOpen: (GitaChapter) -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val hits = remember(query, state.book, state.packs, state.languageCode) {
+        GitaSearch.search(state.book, state.packs, state.languageCode, query)
+    }
+    Column {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            singleLine = true,
+            label = { Text("Search, or type a verse like 2.47") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(12.dp))
+        when {
+            query.isBlank() -> ChapterList(state.book.chapters, credits, onOpen)
+            hits.isEmpty() -> Text("No verse matches \u201C${query.trim()}\u201D.", style = MaterialTheme.typography.bodyLarge)
+            else -> LazyColumn(contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                items(hits, key = { it.passage.id }) { hit ->
+                    Column {
+                        Text(
+                            "Chapter ${hit.chapterNumber} \u00B7 ${hit.chapterTitle}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        PassageCard(hit.passage, state.languageCode, state.packs)
+                    }
+                }
+            }
         }
     }
 }
@@ -145,7 +183,8 @@ private fun PassageCard(passage: GitaPassage, languageCode: String, packs: List<
             resolution.items.forEach { item ->
                 Spacer(Modifier.height(10.dp))
                 if (item.kind == "plain-words") {
-                    Text(item.title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // name who wrote it: the reader sees a different author for each text shown
+                    Text("${item.title} \u00B7 ${item.translator}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(item.text, style = MaterialTheme.typography.bodyLarge)
                 } else {
                     Text(item.title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

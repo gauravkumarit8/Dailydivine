@@ -1559,6 +1559,23 @@ The owner asked for a plan to fill the content gaps after the strict review. Add
 
 **NOT verified:** none of this is a compile or a device run. The Room query returning a plain data class (`DayRef`) and the new DataStore keys are the parts most worth watching in CI.
 
+### 2026-12-03 — Round AM (Hinduism languages, foundation 3 of 3: voices, reader search, attribution)
+
+**Owner:** "earlier all the fix has worked": the earlier rounds built and worked for the owner (recorded as the owner's report; the exact CI run was not pasted).
+
+| Piece | Detail |
+|---|---|
+| Voice chain | `SpeechPart` now has candidate voices (`candidates()`); the Sanskrit is read by a Sanskrit voice (`sa`) if the phone has one, otherwise by a Hindi voice (`hi`); `TTSManager.speakParts` picks the first candidate the phone has. The meaning's own voice is still required: if it is missing nothing is read |
+| New result `SPEAK SANSKRIT_SKIPPED` | the meaning IS being read but the phone has no Sanskrit or Hindi voice; the app says so once per session |
+| Dialog instead of a Toast | a missing voice (or a skipped Sanskrit part) opens a dialog "Install the Hindi voice..." with an **Open settings** button (`VoiceSettings.open`: the phone's text-to-speech settings, falling back to the main Settings app). The "voice is still starting" case stays a Toast |
+| Reader search (`GitaSearch`, pure) | a verse number (2.47, 2:47, 2 47) finds that verse; otherwise every typed word must appear in the Sanskrit, the speaker, or the text in the reader's language or in English (so a Hindi reader can search Hindi, English or Devanagari); two characters minimum; 40 results; unpublished packs never searched. The chapter list has a search box; results show the chapter and the full passage card |
+| Attribution | `ResolvedTranslation` carries the translator; plain-words texts are labelled "In simple words · DailyDivine" |
+| Tests | `GitaSearchTest` (10 cases); `VerseSpeechTest` updated for the voice chain |
+
+**NOT verified:** none of this is a compile or a device run. The dialog flow, whether `com.android.settings.TTS_SETTINGS` opens on HyperOS, and whether the Redmi offers a Sanskrit voice are unknown. Search has not been tried on the phone.
+
+**What remains for Hinduism languages:** Hindi coverage (54 of 95 daily rows, 49 of 700 reader verses) grows only through reviewed batches; other languages need a legal source each.
+
 ---
 
 ## What's Next (as of this session)

@@ -9,14 +9,17 @@ class VerseSpeechTest {
     @Test fun `a verse with Sanskrit is read Sanskrit first then the meaning in the chosen language`() {
         val plan = VerseSpeech.plan(sanskrit, "I am the same to all beings.", "en")
         assertEquals(2, plan.size)
-        assertEquals("hi", plan[0].languageTag)
+        assertEquals("sa", plan[0].languageTag)               // a Sanskrit voice first, if the phone has one
+        assertEquals(listOf("hi"), plan[0].fallbackTags)      // otherwise a Hindi voice
+        assertEquals(listOf("sa", "hi"), plan[0].candidates())
         assertEquals("I am the same to all beings.", plan[1].text)
         assertEquals("en", plan[1].languageTag)
     }
 
     @Test fun `a Hindi reader hears the Sanskrit and then the Hindi meaning`() {
         val plan = VerseSpeech.plan(sanskrit, "\u092E\u0948\u0902 \u0938\u092C \u092E\u0947\u0902 \u0938\u092E\u093E\u0928 \u0939\u0942\u0901\u0964", "hi")
-        assertEquals(listOf("hi", "hi"), plan.map { it.languageTag })
+        assertEquals(listOf("sa", "hi"), plan.map { it.languageTag })
+        assertEquals(listOf("hi"), plan[1].candidates())
     }
 
     @Test fun `a verse without Sanskrit is read as before`() {
