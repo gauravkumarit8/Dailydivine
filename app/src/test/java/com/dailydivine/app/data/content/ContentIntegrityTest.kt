@@ -72,6 +72,15 @@ class ContentIntegrityTest {
         assertEquals("6e0809b64d49a99c4f05e0198a8b743fba4c2699c3786958bacc989e4e483e99", hash)
     }
 
+    /** A conjunct stored as virama + vowel sign + consonant is a spelling slip of the source dataset (26 fixed in Round AN). */
+    @Test fun noDevanagariConjunctIsMisordered() {
+        val bad = Regex("\u094d[\u093e-\u094c\u0962\u0963][\u0915-\u0939]")
+        val hinduism = parse(File(dir, "hinduism_en.json")).getAsJsonArray("verses").map { it.asJsonObject.get("originalText").asString }
+        val corpus = JsonParser.parseString(File("src/main/assets/gita/gita_corpus.json").readText(Charsets.UTF_8)).asJsonObject
+            .getAsJsonArray("chapters").flatMap { c -> c.asJsonObject.getAsJsonArray("passages").map { it.asJsonObject.get("sanskrit").asString } }
+        for (t in hinduism + corpus) assertFalse("mis-ordered conjunct in: $t", bad.containsMatchIn(t))
+    }
+
     /** Every Hinduism passage shows its Sanskrit: the Gita verses and the Arnold passages (mapped to their verses). */
     @Test fun everyHinduismVerseHasDevanagariSanskrit() {
         val verses = parse(File(dir, "hinduism_en.json")).getAsJsonArray("verses")

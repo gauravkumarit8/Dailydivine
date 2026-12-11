@@ -1576,6 +1576,22 @@ The owner asked for a plan to fill the content gaps after the strict review. Add
 
 **What remains for Hinduism languages:** Hindi coverage (54 of 95 daily rows, 49 of 700 reader verses) grows only through reviewed batches; other languages need a legal source each.
 
+### 2026-12-05 — Round AN (Hinduism: Sanskrit spelling fixes and the second batch of 46 meanings)
+
+**Context:** the sandbox was reset twice during this work; this round was lost once and rebuilt from the conversation. The repository on GitHub already held everything through Round AM when the rebuild started.
+
+| Piece | Detail |
+|---|---|
+| **Sanskrit defect found and fixed** | the source dataset spells 26 conjuncts with the vowel sign before the second consonant (virama + sign + consonant): कश्िचद् instead of कश्चिद् (6.40), भक्ितयोगेन instead of भक्तियोगेन (14.26). Some were already shipped in daily rows. `fix_conjuncts()` swaps the sign and the consonant; applied in `extract_arnold_sanskrit.py`, `build_gita_reader.py`, `build_hinduism_gita.py`; corpus and rows now have 0. `ContentIntegrityTest.noDevanagariConjunctIsMisordered` guards it |
+| Batch 2 | `tools/gita/gita_batch2.json`: 46 verses (standard numbering) with English and Hindi plain-words meanings and a category each, chosen as well-known, uplifting and not easily misread; 17.14 was dropped for a caste term ("twice-born") and 18.20 used instead. Written from the Sanskrit and read against Besant. **NOT YET REVIEWED by the owner**: `gita_batch2_review.md` was delivered for that |
+| Builders | `build_gita_reader.py` also reads `gita_batch*.json` (standard -> dataset numbering for chapter 13): `en-dailydivine` and `hi-dailydivine` hold 95 verses each; `build_hinduism_gita.py` appends the batch as rows 1196-1241 AFTER the frozen rows and the Hinduism content file is **version 5** (installed phones get the corrected Sanskrit through the Round AA refresh). **Run order: `extract_arnold_sanskrit.py` (only if the Arnold map changes), then `build_gita_reader.py`, then `build_hinduism_gita.py`** (the second reads the corpus the first writes). All three are idempotent |
+| Effect | Hinduism daily rows 95 -> 141; Hindi daily rotation 54 -> 100 distinct days; Hindi reader coverage 49 -> 95 of 700 verses |
+| Tests | pack coverage test 95/95; real-data rotation test needs at least 95 Hindi days; conjunct guard |
+
+**If the owner rejects or edits a verse:** change `gita_batch2.json` (or delete the entry) and rebuild in the order above, before any release.
+
+**NOT verified:** none of this is a compile or a device run.
+
 ---
 
 ## What's Next (as of this session)

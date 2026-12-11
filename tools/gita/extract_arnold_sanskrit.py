@@ -28,6 +28,13 @@ SPEAKERS = ('श्री भगवानुवाच', 'श्रीभगव�
 JOIN_FIXES = {'2.20': ('कदाचि न्नायं', 'कदाचिन्नायं'), '2.22': ('जीर्णा न्यन्यानि', 'जीर्णान्यन्यानि')}
 
 
+def fix_conjuncts(t):
+    """The dataset sometimes stores a conjunct with its vowel sign before the second consonant
+    (कश्िचद्, भक्ितयोगेन): virama + vowel sign + consonant. Correct order is virama + consonant + vowel sign
+    (कश्चिद्, भक्तियोगेन). Found by scanning all 701 verses (26 places)."""
+    return re.sub(r'\u094d([\u093e-\u094c\u0962\u0963])([\u0915-\u0939])', lambda m: '\u094d' + m.group(2) + m.group(1), t)
+
+
 def ds(ref):
     c, n = ref.split('.')
     return f"{c}.{int(n) + 1 if c == '13' else int(n)}"
@@ -43,6 +50,7 @@ def verse_sanskrit(verses, ref):
         old, new = JOIN_FIXES[ref]
         assert s.count(old) == 1, (ref, old)
         s = s.replace(old, new)
+    s = fix_conjuncts(s)
     halves = [h.strip() for h in re.sub(r'\s+', ' ', s).split('।') if h.strip()]
     assert len(halves) == 2, (ref, halves)
     return halves[0] + ' ।\n' + halves[1] + ' ॥'

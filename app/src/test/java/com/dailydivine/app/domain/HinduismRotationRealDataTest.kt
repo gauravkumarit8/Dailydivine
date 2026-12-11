@@ -34,7 +34,7 @@ class HinduismRotationRealDataTest {
 
     @Test fun `Hindi offers only rows that really have a Hindi text, each verse set once`() {
         val eligible = DailyRotation.eligibleDayNumbers(rows, "hi", packs)
-        assertTrue("Hindi must have at least the 49 reviewed Gita verses", eligible.size >= 49)
+        assertTrue("Hindi must have at least the 95 Gita verses with a Hindi meaning", eligible.size >= 95)
         assertTrue(eligible.size < rows.size)
         val byDay = rows.associateBy { it.dayNumber }
         val keySets = eligible.map { GitaRefs.keysOf(byDay.getValue(it).sourceReference) }

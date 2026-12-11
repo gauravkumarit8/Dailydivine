@@ -20,13 +20,27 @@ Numbering: the standard 700-verse numbering of printed Gitas. Besant and the dat
 question as chapter 13 verse 1, so their chapter-13 numbers are one higher; the passage that holds
 that question is labelled "Introduction" (id 13.0) and later chapter-13 verses are numbered n-1.
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, '..', 'app', 'src', 'main', 'assets', 'gita')
 besant = json.load(open(os.path.join(HERE, 'gita', 'besant_1922.json'), encoding='utf-8'))
 pilot = {r['ref']: r for r in json.load(open(os.path.join(HERE, 'gita', 'gita_pilot.json'), encoding='utf-8'))}
 dataset = {(int(x['chapter_number']), int(x['verse_number'])): x['text']
            for x in json.load(open(sys.argv[1], encoding='utf-8'))}
+def dataset_ref(std):
+    """Batch files use the standard 700-verse numbering; the corpus builder uses Besant's and the dataset's (chapter 13 is one higher)."""
+    c, n = std.split('.')
+    return f'{c}.{int(n) + 1}' if c == '13' else std
+
+
+for _fn in sorted(glob.glob(os.path.join(HERE, 'gita', 'gita_batch*.json'))):
+    _b = json.load(open(_fn, encoding='utf-8'))
+    assert _b['numbering'] == 'standard', _fn
+    for _e in _b['verses']:
+        _r = dataset_ref(_e['ref'])
+        assert _r not in pilot, f'{_e["ref"]} is already in another meanings file'
+        pilot[_r] = {'ref': _r, 'english': _e['english'], 'hindi': _e['hindi']}
+
 NO_OWN_MEANING = {'3.35'}  # "dharma" = one's own duty can be misread as "stay in your own religion"
 
 # Transcription typos in Wikisource's text that are certain (a non-word or nonsense in context). Every other
@@ -42,6 +56,13 @@ TITLE_FIX = {'INDESCTRUCTIBLE': 'INDESTRUCTIBLE'}
 SMALL = {'of', 'the', 'and', 'by', 'in', 'between', 'from', 'to', 'for', 'a', 'an'}
 SPEAKERS = r'(श्री ?भगवानुवाच|अर्जुन उवाच|धृतराष्ट्र उवाच|सञ्जय उवाच|संजय उवाच)'
 JOIN_FIXES = {(2, 20): ('कदाचि न्नायं', 'कदाचिन्नायं'), (2, 22): ('जीर्णा न्यन्यानि', 'जीर्णान्यन्यानि')}
+
+
+def fix_conjuncts(t):
+    """The dataset sometimes stores a conjunct with its vowel sign before the second consonant
+    (कश्िचद्, भक्ितयोगेन): virama + vowel sign + consonant. Correct order is virama + consonant + vowel sign
+    (कश्चिद्, भक्तियोगेन). Found by scanning all 701 verses (26 places)."""
+    return re.sub(r'\u094d([\u093e-\u094c\u0962\u0963])([\u0915-\u0939])', lambda m: '\u094d' + m.group(2) + m.group(1), t)
 
 
 def title_case(t):
@@ -80,6 +101,7 @@ def sanskrit_of_verse(ch, n, reference_sa):
     if (ch, n) in JOIN_FIXES:
         old, new = JOIN_FIXES[(ch, n)]
         s = s.replace(old, new)
+    s = fix_conjuncts(s)
     halves = [h.strip() for h in re.sub(r'\s+', ' ', s).split('।') if h.strip()]
     if len(halves) < 2:
         sys.exit(f'Sanskrit of {ch}.{n} did not split into two halves: {s!r}')
