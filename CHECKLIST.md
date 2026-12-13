@@ -1592,6 +1592,22 @@ The owner asked for a plan to fill the content gaps after the strict review. Add
 
 **NOT verified:** none of this is a compile or a device run.
 
+### 2026-12-11 — Round AO (Hinduism: the third batch of 43 meanings)
+
+**Context:** GitHub `main` already held Round AN (commit ab84ba3) when this round started. The owner said "continue" without answering the CI, device, website or batch 2 review questions, so those are still UNKNOWN; this round follows the default plan (next reviewed batch).
+
+| Piece | Detail |
+|---|---|
+| Batch 3 | `tools/gita/gita_batch3.json`: 43 new single-verse passages (standard numbering) with English and Hindi plain-words meanings and a category each, from chapters 2 to 18; written from the Sanskrit and read against Besant (1922). **NOT YET REVIEWED by the owner**: `gita_batch3_review.md` (Hindi first) is delivered for that. Two flagged for a close look: 12.16 (wording for sarvarambha-parityagi) and 3.16 (the wheel) |
+| Left out on purpose | 2.21, 2.37, 3.30 (battlefield killing wording on a daily wallpaper), 9.32, 18.45, 18.47, 18.48 (caste, gender or svadharma wording that can be misread, same reason as the 3.35 exclusion). Fragment verses 12.6 and 14.22 skipped because they do not stand alone |
+| Builders | unchanged except the content version: `build_hinduism_gita.py` now writes **version 6**. Run order as in Round AN. Both builders run twice with identical output (md5 of every asset json) |
+| Effect | Hinduism rows 141 -> 184 (ids 1101 to 1284, days 1..184, no gaps); packs `en-dailydivine` and `hi-dailydivine` 95 -> 138 verses; Hindi reader coverage 95 -> 138 of 700. Installed phones: `ContentMigrationManager` inserts the new ids; nothing existing changes; the pinned daily pick keeps today's verse |
+| Tests | `GitaCorpusAndPacksTest` pack coverage 95 -> 138. Other tests only use lower bounds (>= 95) or dayNumbers 1..N |
+
+**If the owner rejects or edits a verse:** change or delete the entry in `gita_batch3.json` and rebuild in the order above, before any release.
+
+**NOT verified:** none of this is a compile or a device run; no CI result for Rounds AM to AO is known.
+
 ---
 
 ## What's Next (as of this session)
