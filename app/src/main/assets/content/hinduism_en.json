@@ -1,32 +1,32 @@
 {
   "religion": "Hinduism",
   "language": "en",
-  "version": 6,
+  "version": 7,
   "source": "The Song Celestial (Bhagavad-Gita), tr. Sir Edwin Arnold, 1885 (public domain; Project Gutenberg #2388), plus Bhagavad Gita verses: Sanskrit text (public domain) with English meanings written for DailyDivine.",
   "categories": [
     {
       "id": 111,
       "name": "Wisdom of the Soul",
       "icon": "book_gita",
-      "verseCount": 41
+      "verseCount": 51
     },
     {
       "id": 112,
       "name": "Duty & Action",
       "icon": "book_gita",
-      "verseCount": 36
+      "verseCount": 44
     },
     {
       "id": 113,
       "name": "Peace & Self-Mastery",
       "icon": "book_gita",
-      "verseCount": 49
+      "verseCount": 63
     },
     {
       "id": 114,
       "name": "Devotion & Virtue",
       "icon": "book_gita",
-      "verseCount": 58
+      "verseCount": 66
     }
   ],
   "verses": [
@@ -1684,6 +1684,366 @@
       "originalText": "ये तु धर्म्यामृतमिदं यथोक्तं पर्युपासते ।\nश्रद्दधाना मत्परमा भक्तास्तेऽतीव मे प्रियाः ॥",
       "translatedText": "Those who follow with faith this immortal wisdom as taught here, holding Me as their highest aim, are exceedingly dear to Me.",
       "sourceReference": "Bhagavad Gita 12.20",
+      "tags": "gita"
+    },
+    {
+      "id": 1285,
+      "categoryId": 113,
+      "dayNumber": 185,
+      "originalText": "लभन्ते ब्रह्मनिर्वाणमृषयः क्षीणकल्मषाः ।\nछिन्नद्वैधा यतात्मानः सर्वभूतहिते रताः ॥",
+      "translatedText": "Sages whose faults are gone, whose doubts are cut, who are self-controlled and intent on the welfare of all beings, reach the peace of the Eternal.",
+      "sourceReference": "Bhagavad Gita 5.25",
+      "tags": "gita"
+    },
+    {
+      "id": 1286,
+      "categoryId": 111,
+      "dayNumber": 186,
+      "originalText": "यथा सर्वगतं सौक्ष्म्यादाकाशं नोपलिप्यते ।\nसर्वत्रावस्थितो देहे तथाऽऽत्मा नोपलिप्यते ॥",
+      "translatedText": "As the all-pervading space is not touched by anything because it is so subtle, so the Self, present everywhere in the body, is not touched.",
+      "sourceReference": "Bhagavad Gita 13.32",
+      "tags": "gita"
+    },
+    {
+      "id": 1287,
+      "categoryId": 112,
+      "dayNumber": 187,
+      "originalText": "यज्ञदानतपःकर्म न त्याज्यं कार्यमेव तत् ।\nयज्ञो दानं तपश्चैव पावनानि मनीषिणाम् ॥",
+      "translatedText": "Acts of worship, giving and discipline should not be given up; they should be done. Worship, giving and discipline purify the wise.",
+      "sourceReference": "Bhagavad Gita 18.5",
+      "tags": "gita"
+    },
+    {
+      "id": 1288,
+      "categoryId": 114,
+      "dayNumber": 188,
+      "originalText": "भक्त्या त्वनन्यया शक्यमहमेवंविधोऽर्जुन ।\nज्ञातुं दृष्टुं च तत्त्वेन प्रवेष्टुं च परंतप ॥",
+      "translatedText": "But by undivided devotion alone, Arjuna, can I be known in this form, seen in truth, and entered into, O Parantapa.",
+      "sourceReference": "Bhagavad Gita 11.54",
+      "tags": "gita"
+    },
+    {
+      "id": 1289,
+      "categoryId": 113,
+      "dayNumber": 189,
+      "originalText": "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ ।\nसमदुःखसुखं धीरं सोऽमृतत्वाय कल्पते ॥",
+      "translatedText": "The person whom these touches do not disturb, who stays steady in pain and pleasure, is fit for immortality, O best of men.",
+      "sourceReference": "Bhagavad Gita 2.15",
+      "tags": "gita"
+    },
+    {
+      "id": 1290,
+      "categoryId": 111,
+      "dayNumber": 190,
+      "originalText": "यस्य सर्वे समारम्भाः कामसङ्कल्पवर्जिताः ।\nज्ञानाग्निदग्धकर्माणं तमाहुः पण्डितं बुधाः ॥",
+      "translatedText": "One whose every undertaking is free from the urge of desire, and whose actions are burned up in the fire of knowledge, is called a sage by the wise.",
+      "sourceReference": "Bhagavad Gita 4.19",
+      "tags": "gita"
+    },
+    {
+      "id": 1291,
+      "categoryId": 113,
+      "dayNumber": 191,
+      "originalText": "श्रुतिविप्रतिपन्ना ते यदा स्थास्यति निश्चला ।\nसमाधावचला बुद्धिस्तदा योगमवाप्स्यसि ॥",
+      "translatedText": "When your mind, once bewildered by all it has heard, stands unmoved and steady in contemplation, then you will reach yoga.",
+      "sourceReference": "Bhagavad Gita 2.53",
+      "tags": "gita"
+    },
+    {
+      "id": 1292,
+      "categoryId": 112,
+      "dayNumber": 192,
+      "originalText": "एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च ।\nकर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥",
+      "translatedText": "Even these actions should be done, giving up attachment and the wish for results, O Partha. This is my firm and best view.",
+      "sourceReference": "Bhagavad Gita 18.6",
+      "tags": "gita"
+    },
+    {
+      "id": 1293,
+      "categoryId": 114,
+      "dayNumber": 193,
+      "originalText": "तेषां ज्ञानी नित्ययुक्त एकभक्तिर्विशिष्यते ।\nप्रियो हि ज्ञानिनोऽत्यर्थमहं स च मम प्रियः ॥",
+      "translatedText": "Of these, the wise one, always steady and devoted to the One, is the best. I am supremely dear to the wise, and the wise are dear to Me.",
+      "sourceReference": "Bhagavad Gita 7.17",
+      "tags": "gita"
+    },
+    {
+      "id": 1294,
+      "categoryId": 111,
+      "dayNumber": 194,
+      "originalText": "यदा भूतपृथग्भावमेकस्थमनुपश्यति ।\nतत एव च विस्तारं ब्रह्म सम्पद्यते तदा ॥",
+      "translatedText": "When one sees the separate existence of beings as rooted in the One and spreading out from it, then one reaches the Eternal.",
+      "sourceReference": "Bhagavad Gita 13.30",
+      "tags": "gita"
+    },
+    {
+      "id": 1295,
+      "categoryId": 113,
+      "dayNumber": 195,
+      "originalText": "योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव यः ।\nस योगी ब्रह्मनिर्वाणं ब्रह्मभूतोऽधिगच्छति ॥",
+      "translatedText": "One who is happy within, rejoices within and is lit within, that yogi, becoming one with the Eternal, reaches the peace of the Eternal.",
+      "sourceReference": "Bhagavad Gita 5.24",
+      "tags": "gita"
+    },
+    {
+      "id": 1296,
+      "categoryId": 112,
+      "dayNumber": 196,
+      "originalText": "योगसंन्यस्तकर्माणं ज्ञानसंछिन्नसंशयम् ।\nआत्मवन्तं न कर्माणि निबध्नन्ति धनञ्जय ॥",
+      "translatedText": "Actions do not bind one who has renounced action through yoga, cut through doubt with knowledge, and is steady in the Self, O Dhananjaya.",
+      "sourceReference": "Bhagavad Gita 4.41",
+      "tags": "gita"
+    },
+    {
+      "id": 1297,
+      "categoryId": 114,
+      "dayNumber": 197,
+      "originalText": "सर्वभूतस्थितं यो मां भजत्येकत्वमास्थितः ।\nसर्वथा वर्तमानोऽपि स योगी मयि वर्तते ॥",
+      "translatedText": "One who is established in oneness and worships Me as present in all beings lives in Me, however that person lives.",
+      "sourceReference": "Bhagavad Gita 6.31",
+      "tags": "gita"
+    },
+    {
+      "id": 1298,
+      "categoryId": 113,
+      "dayNumber": 198,
+      "originalText": "युञ्जन्नेवं सदाऽऽत्मानं योगी नियतमानसः ।\nशान्तिं निर्वाणपरमां मत्संस्थामधिगच्छति ॥",
+      "translatedText": "Keeping the mind steady in this way, always joined to the Self, the yogi reaches the peace that ends in freedom, the peace that rests in Me.",
+      "sourceReference": "Bhagavad Gita 6.15",
+      "tags": "gita"
+    },
+    {
+      "id": 1299,
+      "categoryId": 111,
+      "dayNumber": 199,
+      "originalText": "समं पश्यन्हि सर्वत्र समवस्थितमीश्वरम् ।\nन हिनस्त्यात्मनाऽऽत्मानं ततो याति परां गतिम् ॥",
+      "translatedText": "Seeing the same Lord equally present everywhere, one does not harm oneself by oneself, and so goes to the highest goal.",
+      "sourceReference": "Bhagavad Gita 13.28",
+      "tags": "gita"
+    },
+    {
+      "id": 1300,
+      "categoryId": 113,
+      "dayNumber": 200,
+      "originalText": "मानापमानयोस्तुल्यस्तुल्यो मित्रारिपक्षयोः ।\nसर्वारम्भपरित्यागी गुणातीतः स उच्यते ॥",
+      "translatedText": "The same in honour and dishonour, the same toward friend and foe, having given up the drive to begin undertakings for oneself: such a person is said to have gone beyond the qualities.",
+      "sourceReference": "Bhagavad Gita 14.25",
+      "tags": "gita"
+    },
+    {
+      "id": 1301,
+      "categoryId": 112,
+      "dayNumber": 201,
+      "originalText": "दूरेण ह्यवरं कर्म बुद्धियोगाद्धनञ्जय ।\nबुद्धौ शरणमन्विच्छ कृपणाः फलहेतवः ॥",
+      "translatedText": "Action done for results is far lower than action guided by steady understanding, O Dhananjaya. Take refuge in that understanding; those who act for the fruit are pitiable.",
+      "sourceReference": "Bhagavad Gita 2.49",
+      "tags": "gita"
+    },
+    {
+      "id": 1302,
+      "categoryId": 114,
+      "dayNumber": 202,
+      "originalText": "यद्यद्विभूतिमत्सत्त्वं श्रीमदूर्जितमेव वा ।\nतत्तदेवावगच्छ त्वं मम तेजोंऽशसंभवम् ॥",
+      "translatedText": "Whatever is glorious, good, beautiful or mighty, know it to have arisen from a small part of My splendour.",
+      "sourceReference": "Bhagavad Gita 10.41",
+      "tags": "gita"
+    },
+    {
+      "id": 1303,
+      "categoryId": 111,
+      "dayNumber": 203,
+      "originalText": "यज्ज्ञात्वा न पुनर्मोहमेवं यास्यसि पाण्डव ।\nयेन भूतान्यशेषेण द्रक्ष्यस्यात्मन्यथो मयि ॥",
+      "translatedText": "Knowing this, you will not fall into confusion again, O Pandava. By it you will see all beings in yourself, and then in Me.",
+      "sourceReference": "Bhagavad Gita 4.35",
+      "tags": "gita"
+    },
+    {
+      "id": 1304,
+      "categoryId": 113,
+      "dayNumber": 204,
+      "originalText": "यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः ।\nविगतेच्छाभयक्रोधो यः सदा मुक्त एव सः ॥",
+      "translatedText": "With senses, mind and understanding controlled, aiming at freedom, the sage who has given up desire, fear and anger for good is truly free.",
+      "sourceReference": "Bhagavad Gita 5.28",
+      "tags": "gita"
+    },
+    {
+      "id": 1305,
+      "categoryId": 113,
+      "dayNumber": 205,
+      "originalText": "अभ्यासयोगयुक्तेन चेतसा नान्यगामिना ।\nपरमं पुरुषं दिव्यं याति पार्थानुचिन्तयन् ॥",
+      "translatedText": "With a mind that does not wander elsewhere, trained by constant practice and always meditating, one reaches the supreme divine Being, O Partha.",
+      "sourceReference": "Bhagavad Gita 8.8",
+      "tags": "gita"
+    },
+    {
+      "id": 1306,
+      "categoryId": 111,
+      "dayNumber": 206,
+      "originalText": "गुणानेतानतीत्य त्रीन्देही देहसमुद्भवान् ।\nजन्ममृत्युजरादुःखैर्विमुक्तोऽमृतमश्नुते ॥",
+      "translatedText": "Having gone beyond these three qualities from which the body arises, the embodied one is freed from birth, death, old age and sorrow, and tastes immortality.",
+      "sourceReference": "Bhagavad Gita 14.20",
+      "tags": "gita"
+    },
+    {
+      "id": 1307,
+      "categoryId": 112,
+      "dayNumber": 207,
+      "originalText": "न हि देहभृता शक्यं त्यक्तुं कर्माण्यशेषतः ।\nयस्तु कर्मफलत्यागी स त्यागीत्यभिधीयते ॥",
+      "translatedText": "No embodied being can give up action completely. The one who gives up the fruit of action is truly called a renouncer.",
+      "sourceReference": "Bhagavad Gita 18.11",
+      "tags": "gita"
+    },
+    {
+      "id": 1308,
+      "categoryId": 114,
+      "dayNumber": 208,
+      "originalText": "वीतरागभयक्रोधा मन्मया मामुपाश्रिताः ।\nबहवो ज्ञानतपसा पूता मद्भावमागताः ॥",
+      "translatedText": "Free from passion, fear and anger, absorbed in Me and taking refuge in Me, purified by the fire of knowledge, many have come into My being.",
+      "sourceReference": "Bhagavad Gita 4.10",
+      "tags": "gita"
+    },
+    {
+      "id": 1309,
+      "categoryId": 113,
+      "dayNumber": 209,
+      "originalText": "यत्तदग्रे विषमिव परिणामेऽमृतोपमम् ।\nतत्सुखं सात्त्विकं प्रोक्तमात्मबुद्धिप्रसादजम् ॥",
+      "translatedText": "That joy which is like poison at first but like nectar in the end, born of a clear and peaceful understanding of the Self, is called pure.",
+      "sourceReference": "Bhagavad Gita 18.37",
+      "tags": "gita"
+    },
+    {
+      "id": 1310,
+      "categoryId": 111,
+      "dayNumber": 210,
+      "originalText": "प्रकृत्यैव च कर्माणि क्रियमाणानि सर्वशः ।\nयः पश्यति तथाऽऽत्मानमकर्तारं स पश्यति ॥",
+      "translatedText": "One who sees that all actions are done by nature alone, and that the Self does not act, truly sees.",
+      "sourceReference": "Bhagavad Gita 13.29",
+      "tags": "gita"
+    },
+    {
+      "id": 1311,
+      "categoryId": 113,
+      "dayNumber": 211,
+      "originalText": "सुहृन्मित्रार्युदासीनमध्यस्थद्वेष्यबन्धुषु ।\nसाधुष्वपि च पापेषु समबुद्धिर्विशिष्यते ॥",
+      "translatedText": "One who looks with the same eye on friends, companions, enemies, strangers, the neutral, the disliked and relatives, on the good and on wrongdoers, stands above them all.",
+      "sourceReference": "Bhagavad Gita 6.9",
+      "tags": "gita"
+    },
+    {
+      "id": 1312,
+      "categoryId": 112,
+      "dayNumber": 212,
+      "originalText": "शुभाशुभफलैरेवं मोक्ष्यसे कर्मबन्धनैः ।\nसंन्यासयोगयुक्तात्मा विमुक्तो मामुपैष्यसि ॥",
+      "translatedText": "In this way you will be freed from the bonds of action that bear good and bad fruits. With a mind set in renunciation you will be free and come to Me.",
+      "sourceReference": "Bhagavad Gita 9.28",
+      "tags": "gita"
+    },
+    {
+      "id": 1313,
+      "categoryId": 114,
+      "dayNumber": 213,
+      "originalText": "सर्वकर्माण्यपि सदा कुर्वाणो मद्व्यपाश्रयः ।\nमत्प्रसादादवाप्नोति शाश्वतं पदमव्ययम् ॥",
+      "translatedText": "Though always doing every kind of action, one who takes refuge in Me reaches by My grace the eternal, unchanging abode.",
+      "sourceReference": "Bhagavad Gita 18.56",
+      "tags": "gita"
+    },
+    {
+      "id": 1314,
+      "categoryId": 111,
+      "dayNumber": 214,
+      "originalText": "एषा ब्राह्मी स्थितिः पार्थ नैनां प्राप्य विमुह्यति ।\nस्थित्वाऽस्यामन्तकालेऽपि ब्रह्मनिर्वाणमृच्छति ॥",
+      "translatedText": "This is the state of the Eternal, O Partha. Having reached it, no one is bewildered. Established in it even at the hour of death, one attains the peace of the Eternal.",
+      "sourceReference": "Bhagavad Gita 2.72",
+      "tags": "gita"
+    },
+    {
+      "id": 1315,
+      "categoryId": 113,
+      "dayNumber": 215,
+      "originalText": "ज्ञानविज्ञानतृप्तात्मा कूटस्थो विजितेन्द्रियः ।\nयुक्त इत्युच्यते योगी समलोष्टाश्मकाञ्चनः ॥",
+      "translatedText": "The yogi who is content with knowledge and its realisation, steady, with senses mastered, and to whom earth, stone and gold are alike, is called a master of yoga.",
+      "sourceReference": "Bhagavad Gita 6.8",
+      "tags": "gita"
+    },
+    {
+      "id": 1316,
+      "categoryId": 112,
+      "dayNumber": 216,
+      "originalText": "सक्ताः कर्मण्यविद्वांसो यथा कुर्वन्ति भारत ।\nकुर्याद्विद्वांस्तथासक्तश्चिकीर्षुर्लोकसंग्रहम् ॥",
+      "translatedText": "As the unknowing act with attachment to their work, O Bharata, so should the wise act without attachment, wishing for the welfare of the world.",
+      "sourceReference": "Bhagavad Gita 3.25",
+      "tags": "gita"
+    },
+    {
+      "id": 1317,
+      "categoryId": 114,
+      "dayNumber": 217,
+      "originalText": "तेजः क्षमा धृतिः शौचमद्रोहो नातिमानिता ।\nभवन्ति सम्पदं दैवीमभिजातस्य भारत ॥",
+      "translatedText": "Vigour, forgiveness, fortitude, purity, freedom from hatred and from excess pride: these belong to one born with a divine nature, O Bharata.",
+      "sourceReference": "Bhagavad Gita 16.3",
+      "tags": "gita"
+    },
+    {
+      "id": 1318,
+      "categoryId": 113,
+      "dayNumber": 218,
+      "originalText": "इन्द्रियस्येन्द्रियस्यार्थे रागद्वेषौ व्यवस्थितौ ।\nतयोर्न वशमागच्छेत्तौ ह्यस्य परिपन्थिनौ ॥",
+      "translatedText": "Liking and disliking for the objects of the senses are rooted in the senses themselves. Let no one come under their power; they stand in the way.",
+      "sourceReference": "Bhagavad Gita 3.34",
+      "tags": "gita"
+    },
+    {
+      "id": 1319,
+      "categoryId": 111,
+      "dayNumber": 219,
+      "originalText": "न तद्भासयते सूर्यो न शशाङ्को न पावकः ।\nयद्गत्वा न निवर्तन्ते तद्धाम परमं मम ॥",
+      "translatedText": "The sun does not light it, nor the moon, nor fire. Those who reach it do not return; that is My supreme abode.",
+      "sourceReference": "Bhagavad Gita 15.6",
+      "tags": "gita"
+    },
+    {
+      "id": 1320,
+      "categoryId": 113,
+      "dayNumber": 220,
+      "originalText": "प्रयत्नाद्यतमानस्तु योगी संशुद्धकिल्बिषः ।\nअनेकजन्मसंसिद्धस्ततो याति परां गतिम् ॥",
+      "translatedText": "But the yogi who strives with great effort, cleansed of faults and perfected over many lives, then reaches the highest goal.",
+      "sourceReference": "Bhagavad Gita 6.45",
+      "tags": "gita"
+    },
+    {
+      "id": 1321,
+      "categoryId": 112,
+      "dayNumber": 221,
+      "originalText": "त्यक्त्वा कर्मफलासङ्गं नित्यतृप्तो निराश्रयः ।\nकर्मण्यभिप्रवृत्तोऽपि नैव किञ्चित्करोति सः ॥",
+      "translatedText": "Having given up attachment to the fruit of action, always content, depending on nothing, such a person does nothing at all, even while fully engaged in action.",
+      "sourceReference": "Bhagavad Gita 4.20",
+      "tags": "gita"
+    },
+    {
+      "id": 1322,
+      "categoryId": 114,
+      "dayNumber": 222,
+      "originalText": "श्रद्धया परया तप्तं तपस्तत्ति्रविधं नरैः ।\nअफलाकाङ्क्षिभिर्युक्तैः सात्त्विकं परिचक्षते ॥",
+      "translatedText": "This threefold austerity, practised with the highest faith by steady people who do not seek its fruit, is called pure.",
+      "sourceReference": "Bhagavad Gita 17.17",
+      "tags": "gita"
+    },
+    {
+      "id": 1323,
+      "categoryId": 111,
+      "dayNumber": 223,
+      "originalText": "नान्यं गुणेभ्यः कर्तारं यदा द्रष्टानुपश्यति ।\nगुणेभ्यश्च परं वेत्ति मद्भावं सोऽधिगच्छति ॥",
+      "translatedText": "When the seer sees no doer other than the qualities, and knows what is beyond the qualities, that person comes into My nature.",
+      "sourceReference": "Bhagavad Gita 14.19",
+      "tags": "gita"
+    },
+    {
+      "id": 1324,
+      "categoryId": 113,
+      "dayNumber": 224,
+      "originalText": "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता ।\nयोगिनो यतचित्तस्य युञ्जतो योगमात्मनः ॥",
+      "translatedText": "As a lamp in a place without wind does not flicker, so is the yogi of a controlled mind, absorbed in the Self.",
+      "sourceReference": "Bhagavad Gita 6.19",
       "tags": "gita"
     }
   ]

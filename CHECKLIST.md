@@ -1608,6 +1608,21 @@ The owner asked for a plan to fill the content gaps after the strict review. Add
 
 **NOT verified:** none of this is a compile or a device run; no CI result for Rounds AM to AO is known.
 
+### 2026-12-13 — Round AP (Hinduism: the fourth batch of 40 meanings; includes Round AO)
+
+**Context:** the owner said "continue" three times without answering the CI / device / review questions, and Round AO was never pushed (`main` still at ab84ba3). So AP is delivered as a FULL mirror: applying it covers AO as well. Still UNKNOWN: CI result of AM, AN, AO, AP; whether batches 2, 3, 4 were reviewed. This stacks another unbuilt round, against the standing advice; the batch is content only (no Kotlin change except one test count).
+
+| Piece | Detail |
+|---|---|
+| Batch 4 | `tools/gita/gita_batch4.json`: 40 passages (English + Hindi plain-words meanings), chapters 2 to 18, about half from chapters 10-18 which were thin. Review file `gita_batch4_review.md`. **NOT reviewed by the owner** |
+| Collisions caught | the builder's duplicate guard rejected 3.37 and 13.27 (already covered; the earlier batch stores the chapter-13 verse under the dataset's shifted number and the builder converts it). Replaced 13.27 by 13.28. Lesson: check candidates against the builder's own refs, not the raw JSON refs |
+| Left out | 14.24 (sentence only ends in 14.25), 17.14, 18.50, and the exclusions of Round AO |
+| Builders | `build_hinduism_gita.py` writes **version 7**. Run twice: identical output |
+| Effect | Hinduism rows 141 -> 224 (ids 1101 to 1324, days 1..224, no gaps); packs `en-dailydivine` and `hi-dailydivine` 138 -> 178 verses (Hindi reader coverage 178 of 700). Sanskrit duplicate groups: 20 (before AO) -> 27, i.e. 7 verses now appear both as an Arnold passage and as a plain-words meaning (different English; accepted design) |
+| Tests | `GitaCorpusAndPacksTest` pack coverage 138 -> 178 |
+
+**NOT verified:** none of this is a compile or a device run.
+
 ---
 
 ## What's Next (as of this session)
