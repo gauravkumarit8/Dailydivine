@@ -66,6 +66,13 @@ class AlarmRepository @Inject constructor(
         alarmDao.deleteAlarm(alarm)
     }
 
+    /** Undo for [delete]: puts the alarm back with its original id and settings, and re-arms
+     *  the system alarm if it was enabled. (insertAlarm replaces on conflict and keeps the id.) */
+    suspend fun restore(alarm: Alarm) {
+        alarmDao.insertAlarm(alarm)
+        if (alarm.isEnabled) scheduler.schedule(alarm)
+    }
+
     /** F004-R22 (BootReceiver): re-arm every enabled alarm after reboot,
      *  since AlarmManager entries do not survive a device restart. */
     suspend fun rescheduleAllEnabled() {

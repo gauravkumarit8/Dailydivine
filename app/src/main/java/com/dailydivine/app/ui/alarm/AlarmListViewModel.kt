@@ -160,6 +160,11 @@ class AlarmListViewModel @Inject constructor(
         viewModelScope.launch { alarmRepository.delete(alarm) }
     }
 
+    /** The Undo action after [delete]. */
+    fun restore(alarm: Alarm) {
+        viewModelScope.launch { alarmRepository.restore(alarm) }
+    }
+
     /** F004-R01/R02: 1 alarm free, up to 5 premium -- premium gating isn't
      *  wired yet (Sprint 7), so this just creates another daily alarm at a
      *  sensible default time for now. */

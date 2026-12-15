@@ -33,6 +33,7 @@ import com.dailydivine.app.alarm.RingSettings
 import com.dailydivine.app.alarm.AlarmTones
 import com.dailydivine.app.alarm.formatRingsIn
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -65,6 +66,8 @@ fun AlarmListScreen(viewModel: AlarmListViewModel = hiltViewModel()) {
     val religionId by viewModel.religionId.collectAsState()
     var editingAlarm by remember { mutableStateOf<Alarm?>(null) }
     var editingToneFor by remember { mutableStateOf<Alarm?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val snackbarScope = rememberCoroutineScope()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -94,6 +97,7 @@ fun AlarmListScreen(viewModel: AlarmListViewModel = hiltViewModel()) {
         // The app-level Scaffold already applied the status/navigation bar insets; applying them
         // again here made a large empty gap above the content and above the + button.
         contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { viewModel.addAlarm() },
@@ -231,7 +235,19 @@ fun AlarmListScreen(viewModel: AlarmListViewModel = hiltViewModel()) {
                             onGradualToggle = { viewModel.toggleGradual(alarm) },
                             onVibrationToggle = { viewModel.toggleVibration(alarm) },
                             onSnoozeSelect = { minutes -> viewModel.setSnoozeMinutes(alarm, minutes) },
-                            onDelete = { viewModel.delete(alarm) }
+                            onDelete = {
+                                viewModel.delete(alarm)
+                                // Only the latest delete can be undone; an older bar is replaced.
+                                snackbarHostState.currentSnackbarData?.dismiss()
+                                snackbarScope.launch {
+                                    val result = snackbarHostState.showSnackbar(
+                                        message = "Alarm deleted",
+                                        actionLabel = "Undo",
+                                        duration = SnackbarDuration.Long
+                                    )
+                                    if (result == SnackbarResult.ActionPerformed) viewModel.restore(alarm)
+                                }
+                            }
                         )
                     }
                 }

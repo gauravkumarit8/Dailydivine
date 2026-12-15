@@ -1629,6 +1629,19 @@ The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with
 
 **NOT verified:** CI of AM to AP.
 
+### 2026-12-14 — Round AR (alarm delete can be undone)
+
+**Context:** CI result of AM to AQ is still unknown (owner has not reported it; the GitHub API is rate-limited from the sandbox). The owner asked to continue with the next items, so one small UI leftover from the handoff list was done; the rest stay open.
+
+| Piece | Detail |
+|---|---|
+| Symptom | deleting an alarm was instant and permanent (one mis-tap on the trash icon lost the alarm and its settings) |
+| Fix | `AlarmListScreen`: a `SnackbarHost` ("Alarm deleted", action "Undo", long duration); only the latest delete can be undone (an older bar is dismissed first). `AlarmListViewModel.restore(alarm)`; `AlarmRepository.restore(alarm)` re-inserts the same row (same id and settings; `insertAlarm` is REPLACE) and re-arms the system alarm if it was enabled. No schema change, no DAO change (so no test fake to update) |
+| Not changed | the delete itself still cancels the system alarm immediately; strings are literals in this screen like the others around it (no `strings.xml` entry, so no apostrophe risk) |
+| Left open from the handoff list | Library category badges, History grouped by month, share chooser spacing, ring screen without Sanskrit/reference |
+
+**NOT verified:** none of this is a compile or a device run. To test on the phone: add an alarm, set a distinctive time and tone, delete it, tap Undo within a few seconds: the same row (time, tone, days, volume) should return in its sorted place and ring at that time; delete without Undo: it stays gone and does not ring.
+
 ---
 
 ## What's Next (as of this session)
