@@ -103,12 +103,14 @@ class AlarmRingActivity : ComponentActivity() {
             DailyDivineTheme {
                 val ringViewModel: AlarmRingViewModel = hiltViewModel()
                 val versePreview by ringViewModel.versePreview.collectAsState()
+                val verseReference by ringViewModel.verseReference.collectAsState()
                 AlarmRingScreen(
                     currentTime = SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date()),
                     versePreview = versePreview,
                     snoozeMinutes = RingSettings.fromIntent(intent).snoozeMinutes,
                     onSnooze = { snooze() },
-                    onWakeUpAndRead = { wakeUpAndRead() }
+                    onWakeUpAndRead = { wakeUpAndRead() },
+                    verseReference = verseReference
                 )
             }
         }
@@ -176,7 +178,8 @@ internal fun AlarmRingScreen(
     versePreview: String?,
     snoozeMinutes: Int,
     onSnooze: () -> Unit,
-    onWakeUpAndRead: () -> Unit
+    onWakeUpAndRead: () -> Unit,
+    verseReference: String? = null
 ) {
     // S08: religion-themed gradient (primary fading to a deeper shade of itself).
     // All text here is white, so the gradient's lightest colour must give white >= 4.5:1,
@@ -220,6 +223,16 @@ internal fun AlarmRingScreen(
                     color = Color.White,
                     textAlign = TextAlign.Center
                 )
+                // Which verse this is (small, white like the rest of this screen for contrast).
+                verseReference?.let { reference ->
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        reference,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
 

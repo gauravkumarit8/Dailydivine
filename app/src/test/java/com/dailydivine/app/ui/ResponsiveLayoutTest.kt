@@ -62,7 +62,8 @@ class ResponsiveLayoutTest {
             versePreview = longVerse,
             snoozeMinutes = 10,
             onSnooze = {},
-            onWakeUpAndRead = {}
+            onWakeUpAndRead = {},
+            verseReference = "Bhagavad Gita 2.47"
         )
     }
 

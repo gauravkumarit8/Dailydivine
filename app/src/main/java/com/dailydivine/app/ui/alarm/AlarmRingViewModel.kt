@@ -26,6 +26,10 @@ class AlarmRingViewModel @Inject constructor(
     private val _versePreview = MutableStateFlow<String?>(null)
     val versePreview: StateFlow<String?> = _versePreview.asStateFlow()
 
+    /** The short reference of today's verse (e.g. "Bhagavad Gita 2.47"), shown under the preview. */
+    private val _verseReference = MutableStateFlow<String?>(null)
+    val verseReference: StateFlow<String?> = _verseReference.asStateFlow()
+
     init {
         viewModelScope.launch {
             val prefs = userPreferences.state.first()
@@ -36,6 +40,7 @@ class AlarmRingViewModel @Inject constructor(
 
             val verse = verseRepository.getDailyVerse(religionId, installDate, LocalDate.now())
             _versePreview.value = verse?.verse?.translatedText?.let { firstSentence(it) }
+            _verseReference.value = verse?.verse?.sourceReference?.trim()?.takeIf { it.isNotEmpty() }
         }
     }
 

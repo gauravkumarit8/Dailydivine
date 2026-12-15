@@ -1655,6 +1655,20 @@ The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with
 
 **NOT verified:** none of this is a compile or a device run. On the phone: open Library > History; with entries from more than one month you should see a month heading above each month's cards; with a single month, one heading.
 
+### 2026-12-14 — Round AT (ring screen shows the verse reference)
+
+**Context:** the owner reported "build is successful" (Android CI green) for the push that held Rounds up to AS. That is the first CI confirmation since Round AL (so AM to AS compile and pass the CI checks; device behaviour of them is still unreported).
+
+| Piece | Detail |
+|---|---|
+| Symptom | the alarm ring screen showed the first sentence of the day's meaning with no hint of which verse it was |
+| Fix | `AlarmRingViewModel.verseReference` (the verse's `sourceReference`, trimmed, null if blank); `AlarmRingScreen` gets an optional last parameter `verseReference: String? = null` and shows it in small white text under the preview (only when a preview is shown). White like the rest of this screen, so the contrast rule of the screen holds. Existing callers (named arguments) unchanged |
+| Deliberately not done | the Sanskrit line on the ring screen (long, would crowd the screen a half-asleep user must operate; the Home card, share image, wallpaper and read-aloud already carry it) and the longer credit line ("... meaning by DailyDivine"). Revisit only if the owner asks |
+| Test | `ResponsiveLayoutTest` (opt-in) now passes a reference to the ring screen, so the large-font and small-phone cases cover the extra line |
+| Left open | Library category badges, share chooser spacing |
+
+**NOT verified:** device behaviour. On the phone: let an alarm ring (or the debug test alarm): under the first sentence you should see e.g. "Bhagavad Gita 2.47"; the Wake Up and Snooze buttons must stay on screen at the largest font size.
+
 ---
 
 ## What's Next (as of this session)
