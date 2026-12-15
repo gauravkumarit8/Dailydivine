@@ -1623,6 +1623,12 @@ The owner asked for a plan to fill the content gaps after the strict review. Add
 
 **NOT verified:** none of this is a compile or a device run.
 
+### 2026-12-13 — Round AQ (documentation only: handoff v6)
+
+The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with `git fetch`). CI result still not given and not readable from the sandbox (GitHub API rate limit). Only change: `HANDOFF_v5.md` renamed to `HANDOFF_v6.md` with the current state (224 rows, content v7, 178 meanings, rounds AN to AP, unreviewed batches 2-4, the 13.27/13.28 numbering lesson, do-not-stack advice). No app, asset or test file touched.
+
+**NOT verified:** CI of AM to AP.
+
 ---
 
 ## What's Next (as of this session)
