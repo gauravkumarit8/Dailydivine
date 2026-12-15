@@ -28,6 +28,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.semantics.heading
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
@@ -148,8 +149,22 @@ fun LibraryScreen(onOpenGita: () -> Unit = {}, viewModel: LibraryViewModel = hil
                     contentPadding = PaddingValues(bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(history, key = { it.entry.id }) { item ->
-                        HistoryRow(item, onClick = { viewModel.showHistoryDetail(item) })
+                    // One heading per calendar month (History arrives newest first).
+                    val months = groupByMonth(history) { it.entry.date }
+                    months.forEachIndexed { index, (month, monthItems) ->
+                        item(key = "month:$month") {
+                            Text(
+                                monthLabel(month),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier
+                                    .padding(top = if (index == 0) 0.dp else 8.dp)
+                                    .semantics { heading() }
+                            )
+                        }
+                        items(monthItems, key = { it.entry.id }) { item ->
+                            HistoryRow(item, onClick = { viewModel.showHistoryDetail(item) })
+                        }
                     }
                 }
             }

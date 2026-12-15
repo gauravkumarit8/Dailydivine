@@ -1642,6 +1642,19 @@ The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with
 
 **NOT verified:** none of this is a compile or a device run. To test on the phone: add an alarm, set a distinctive time and tone, delete it, tap Undo within a few seconds: the same row (time, tone, days, volume) should return in its sorted place and ring at that time; delete without Undo: it stays gone and does not ring.
 
+### 2026-12-14 — Round AS (History grouped by month)
+
+**Context:** CI result of AM to AR is still unknown (not reported; GitHub API rate-limited from the sandbox). One more small item from the handoff UI list.
+
+| Piece | Detail |
+|---|---|
+| Symptom | the History tab was one long list of day cards, hard to scan after a few weeks |
+| Fix | new `ui/library/HistoryGrouping.kt` (pure functions `monthKey`, `monthLabel`, `groupByMonth`); `LibraryScreen` History tab shows a month heading ("December 2026", in the phone's language) above that month's cards. Order unchanged (newest first, months too). The heading is marked as a heading for TalkBack. The cards, the detail dialog and the view model are unchanged |
+| Test | new `HistoryGroupingTest` (4 cases: grouping and order, same month in two years, empty list, label and fallback) |
+| Left open | Library category badges, share chooser spacing, ring screen without Sanskrit/reference |
+
+**NOT verified:** none of this is a compile or a device run. On the phone: open Library > History; with entries from more than one month you should see a month heading above each month's cards; with a single month, one heading.
+
 ---
 
 ## What's Next (as of this session)
