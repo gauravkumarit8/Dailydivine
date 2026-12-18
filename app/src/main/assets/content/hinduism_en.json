@@ -1,14 +1,14 @@
 {
   "religion": "Hinduism",
   "language": "en",
-  "version": 8,
+  "version": 9,
   "source": "The Song Celestial (Bhagavad-Gita), tr. Sir Edwin Arnold, 1885 (public domain; Project Gutenberg #2388), plus Bhagavad Gita verses: Sanskrit text (public domain) with English meanings written for DailyDivine.",
   "categories": [
     {
       "id": 111,
       "name": "Wisdom of the Soul",
       "icon": "book_gita",
-      "verseCount": 57
+      "verseCount": 64
     },
     {
       "id": 112,
@@ -20,7 +20,7 @@
       "id": 113,
       "name": "Peace & Self-Mastery",
       "icon": "book_gita",
-      "verseCount": 75
+      "verseCount": 78
     },
     {
       "id": 114,
@@ -2323,6 +2323,96 @@
       "originalText": "यदा विनियतं चित्तमात्मन्येवावतिष्ठते ।\nनिःस्पृहः सर्वकामेभ्यो युक्त इत्युच्यते तदा ॥",
       "translatedText": "When the disciplined mind rests in the Self alone, free from longing for every desire, then one is called established in yoga.",
       "sourceReference": "Bhagavad Gita 6.18",
+      "tags": "gita"
+    },
+    {
+      "id": 1356,
+      "categoryId": 111,
+      "dayNumber": 256,
+      "originalText": "कार्पण्यदोषोपहतस्वभावः पृच्छामि त्वां धर्मसंमूढचेताः ।\nयच्छ्रेयः स्यान्निश्चितं ब्रूहि तन्मे शिष्यस्तेऽहं शाधि मां त्वां प्रपन्नम् ॥",
+      "translatedText": "My heart is weighed down by weakness and my mind is confused about my duty. I ask you: tell me clearly what is best. I am your student, I take refuge in you; teach me.",
+      "sourceReference": "Bhagavad Gita 2.7",
+      "tags": "gita"
+    },
+    {
+      "id": 1357,
+      "categoryId": 113,
+      "dayNumber": 257,
+      "originalText": "तानि सर्वाणि संयम्य युक्त आसीत मत्परः ।\nवशे हि यस्येन्द्रियाणि तस्य प्रज्ञा प्रतिष्ठिता ॥",
+      "translatedText": "Having brought all the senses under control, one should sit steady, devoted to Me; for the person whose senses are mastered has steady wisdom.",
+      "sourceReference": "Bhagavad Gita 2.61",
+      "tags": "gita"
+    },
+    {
+      "id": 1358,
+      "categoryId": 111,
+      "dayNumber": 258,
+      "originalText": "अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य एव च ।\nनित्यः सर्वगतः स्थाणुरचलोऽयं सनातनः ॥",
+      "translatedText": "It cannot be cut, burned, wetted or dried. It is everlasting, all-pervading, steady, unmoving and ancient.",
+      "sourceReference": "Bhagavad Gita 2.24",
+      "tags": "gita"
+    },
+    {
+      "id": 1359,
+      "categoryId": 111,
+      "dayNumber": 259,
+      "originalText": "आश्चर्यवत्पश्यति कश्चिदेनमाश्चर्यवद्वदति तथैव चान्यः ।\nआश्चर्यवच्चैनमन्यः श्रृणोति श्रुत्वाप्येनं वेद न चैव कश्चित् ॥",
+      "translatedText": "One sees it as a wonder, another speaks of it as a wonder, another hears of it as a wonder; and even after hearing, no one truly knows it.",
+      "sourceReference": "Bhagavad Gita 2.29",
+      "tags": "gita"
+    },
+    {
+      "id": 1360,
+      "categoryId": 111,
+      "dayNumber": 260,
+      "originalText": "अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ।\nतस्मादेवं विदित्वैनं नानुशोचितुमर्हसि ॥",
+      "translatedText": "It is called unseen, unthinkable and unchanging. Knowing it as such, you should not grieve.",
+      "sourceReference": "Bhagavad Gita 2.25",
+      "tags": "gita"
+    },
+    {
+      "id": 1361,
+      "categoryId": 113,
+      "dayNumber": 261,
+      "originalText": "तस्माद्यस्य महाबाहो निगृहीतानि सर्वशः ।\nइन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता ॥",
+      "translatedText": "Therefore, mighty-armed Arjuna, the wisdom of one whose senses are completely held back from their objects is steady.",
+      "sourceReference": "Bhagavad Gita 2.68",
+      "tags": "gita"
+    },
+    {
+      "id": 1362,
+      "categoryId": 111,
+      "dayNumber": 262,
+      "originalText": "न त्वेवाहं जातु नासं न त्वं नेमे जनाधिपाः ।\nन चैव न भविष्यामः सर्वे वयमतः परम् ॥",
+      "translatedText": "There was never a time when I did not exist, nor you, nor these kings; and there will never be a time after this when we cease to be.",
+      "sourceReference": "Bhagavad Gita 2.12",
+      "tags": "gita"
+    },
+    {
+      "id": 1363,
+      "categoryId": 111,
+      "dayNumber": 263,
+      "originalText": "अव्यक्तादीनि भूतानि व्यक्तमध्यानि भारत ।\nअव्यक्तनिधनान्येव तत्र का परिदेवना ॥",
+      "translatedText": "Beings are unseen before their birth, seen in between, and unseen again at the end, Bharata. What is there to lament in this?",
+      "sourceReference": "Bhagavad Gita 2.28",
+      "tags": "gita"
+    },
+    {
+      "id": 1364,
+      "categoryId": 113,
+      "dayNumber": 264,
+      "originalText": "त्रैगुण्यविषया वेदा निस्त्रैगुण्यो भवार्जुन ।\nनिर्द्वन्द्वो नित्यसत्त्वस्थो निर्योगक्षेम आत्मवान् ॥",
+      "translatedText": "The Vedas deal with the three qualities. Rise above them, Arjuna: free from the pairs of opposites, always steady in purity, free from the urge to gain and keep, and established in the Self.",
+      "sourceReference": "Bhagavad Gita 2.45",
+      "tags": "gita"
+    },
+    {
+      "id": 1365,
+      "categoryId": 111,
+      "dayNumber": 265,
+      "originalText": "अथ चैनं नित्यजातं नित्यं वा मन्यसे मृतम् ।\nतथापि त्वं महाबाहो नैवं शोचितुमर्हसि ॥",
+      "translatedText": "And even if you think of it as being born again and again and dying again and again, still, mighty-armed one, you should not grieve.",
+      "sourceReference": "Bhagavad Gita 2.26",
       "tags": "gita"
     }
   ]

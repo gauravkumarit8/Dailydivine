@@ -73,7 +73,7 @@ sanskrit_of = {p['id']: p['sanskrit'] for c in corpus['chapters'] for p in c['pa
 for _bn, _fn in enumerate(sorted(glob.glob(os.path.join(HERE, 'gita', 'gita_batch*.json'))), 1):
     _b = json.load(open(_fn, encoding='utf-8'))
     assert _b['numbering'] == 'standard', _fn
-    _entries = _b['verses']
+    _entries = [e for e in _b['verses'] if e.get('daily', True)]  # "daily": false = reader only, no daily-verse row
     _keyed = []
     for _cat in sorted({e['category'] for e in _entries}):
         _items = [e for e in _entries if e['category'] == _cat]
@@ -92,7 +92,7 @@ counts = {}
 for v in vs: counts[v['categoryId']] = counts.get(v['categoryId'], 0) + 1
 for c in doc['categories']: c['verseCount'] = counts[c['id']]
 doc['verses'] = vs
-doc['version'] = 8  # 8: batch 5 added (7: batch 4; 6: batch 3; 5: Sanskrit conjunct spelling fixed, batch 2)
+doc['version'] = 9  # 9: batch 6 added, reader-only flag (8: batch 5; 7: batch 4; 6: batch 3; 5: Sanskrit conjunct spelling fixed, batch 2)
 doc['source'] = ('The Song Celestial (Bhagavad-Gita), tr. Sir Edwin Arnold, 1885 (public domain; Project Gutenberg #2388), '
                  'plus Bhagavad Gita verses: Sanskrit text (public domain) with English meanings written for DailyDivine.')
 json.dump(doc, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

@@ -1709,6 +1709,21 @@ The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with
 
 **NOT verified:** CI of AU and AV. Billing details (library version, Data safety wording for purchase history, per-country pricing) must be checked against current Play documentation when phase 1 starts.
 
+### 2026-12-20 — Round AX (Gita completion: chapter 2 finished, reader-only meanings, completion plan)
+
+**Context:** the owner decided the Gita (all verses, all languages) must be finished before the premium tier. The owner reported "all batches work fine" and "builds are green" (that covers `main` up to Round AT; AU to AW are in this zip).
+
+| Piece | Detail |
+|---|---|
+| Builder | `build_hinduism_gita.py`: a batch entry with `"daily": false` gets a meaning in every pack (reader, Hindi, English) but NO daily-verse row. Content version 9. The reader builder needed no change (it already uses every entry) |
+| Batch 6 | `tools/gita/gita_batch6.json`: the 33 chapter-2 passages that had no meaning (2.1-10, 2.12, 2.18, 2.21, 2.24-26, 2.28-29, 2.31-37, 2.42-46, 2.54, 2.61, 2.68). 10 are daily verses, 23 reader-only. Review file `gita_batch6_review.md`. 3.35 remains deliberately without a meaning |
+| Collisions caught | the builder rejected 5 entries I had added by mistake (2.11, 2.16, 2.17, 2.38, 2.41); removed |
+| Effect | meanings 209 -> 242 per pack; daily rows 255 -> 265 (ids 1101 to 1365, days 1..265) |
+| Tests | `GitaCorpusAndPacksTest` count 209 -> 242. `HinduismRotationRealDataTest` lower bounds still hold |
+| Plan | `GITA_COMPLETION_PLAN.md`: 458 more meanings to write (about 11 batches), the reader-only rule, and what another language needs (a legal source AND a native reviewer; leads are unverified) |
+
+**NOT verified:** compile and device (CI result of AU to AX unknown).
+
 ---
 
 ## What's Next (as of this session)
