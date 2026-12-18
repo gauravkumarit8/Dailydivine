@@ -31,15 +31,18 @@ WHAT YOU GET
 • A private reflection journal with a mood, and a history of past days
 • Daily verse wallpaper (optional): put the day's verse on your home or lock screen, on a calm gradient or your own photo
 • Library: browse verses by category, search, and save favourites
+• Bhagavad Gita reader (Hinduism): all 18 chapters, 700 verses, in Sanskrit with an English translation, and search by verse number or word
+• Hindi meanings for a growing selection of Gita verses (Settings > Language)
+• Light, dark or system theme
 • Share a verse as a clean image
 
 YOUR TRADITION
 Choose Hinduism, Christianity, Islam or Buddhism. You can change this at any time in Settings.
-• Hinduism: The Song Celestial (Bhagavad-Gita), Edwin Arnold, 1885
+• Hinduism: the Bhagavad Gita in Sanskrit, with Annie Besant's 1922 English translation, Edwin Arnold's The Song Celestial (1885), and short plain-words meanings written for this app in English and Hindi
 • Christianity: King James Bible
 • Islam: the Quran, Pickthall translation, 1930
 • Buddhism: the Dhammapada, Max Müller, 1881
-Verses come from public-domain English translations, so the wording can feel old-fashioned. The passages are a gentle selection, not a religious authority. More traditions and languages are planned.
+Most verses come from public-domain English translations, so the wording can feel old-fashioned; the plain-words meanings for the Gita are written for this app. The menus and buttons are in English; only the verses can appear in Sanskrit or Hindi. The passages are a gentle selection, not a religious authority. More traditions and languages are planned.
 
 PRIVATE BY DESIGN
 • Everything stays on your phone. No accounts, no ads, no analytics, no tracking.

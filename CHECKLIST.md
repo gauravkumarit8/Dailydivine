@@ -1669,6 +1669,46 @@ The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with
 
 **NOT verified:** device behaviour. On the phone: let an alarm ring (or the debug test alarm): under the first sentence you should see e.g. "Bhagavad Gita 2.47"; the Wake Up and Snooze buttons must stay on screen at the largest font size.
 
+### 2026-12-16 — Round AU (Hinduism: the fifth batch of 31 meanings)
+
+**Context:** the owner asked whether the Hinduism / Gita content was complete (answer given: 178 of 700 meanings then; reader complete with Sanskrit and Besant for all 701 passages), then said "continue" without choosing a target. Default taken: aim for about 300 to 350 meanings and keep writing batches. CI was confirmed green up to Round AS. Round AT (ring screen reference) delivered earlier; not reported yet. This zip is a full mirror and includes AT.
+
+| Piece | Detail |
+|---|---|
+| Batch 5 | `tools/gita/gita_batch5.json`: 31 passages (English + Hindi), chapters 2 to 18; review file `gita_batch5_review.md`. **NOT reviewed by the owner** (same for batches 2 to 4) |
+| Collisions caught | the builder's duplicate guard rejected 17.15, 17.16, 18.61, 18.62 and 18.63 (already covered). Cause: I picked from memory instead of re-checking my own unused list. Rule for next time: generate the candidate list from the built pack (`assets/gita/tr/en-dailydivine.json`) and pick only from that list |
+| Builders | `build_hinduism_gita.py` writes **version 8**; run twice, identical output |
+| Effect | Hinduism rows 224 -> 255 (ids 1101 to 1355, days 1..255, no gaps); packs 178 -> 209 verses each |
+| Tests | `GitaCorpusAndPacksTest` pack coverage 178 -> 209 |
+
+**NOT verified:** compile and device. Content only except the one test number.
+
+### 2026-12-16 — Round AV (Play listing text brought up to date; documentation only)
+
+**Context:** the owner said "continue"; no report on Round AU (CI) yet. The two remaining UI items (Library category badges, share chooser spacing) are underspecified polish, and the badge idea of colour-coding risks the contrast rule, so they were NOT changed: ask the owner what looks wrong before touching them.
+
+| Piece | Detail |
+|---|---|
+| Stale text | `play-store/LISTING.md` still described Hinduism as Arnold's Song Celestial only and said verses are all public-domain English translations; no mention of the Gita reader, Sanskrit, Hindi meanings or theme |
+| Fix | full description now lists the Gita reader (700 verses, Sanskrit + English, search), Hindi meanings for "a growing selection", the theme setting; the Hinduism source line names Besant 1922, Arnold 1885 and the plain-words meanings written for the app; one sentence says menus stay English and only verses can be Sanskrit or Hindi. 2,612 of 4,000 characters. Wording matches `docs/index.html` |
+| Honest caveat | the Hindi (and English) plain-words meanings of batches 2 to 5 are not yet reviewed by the owner; the listing says "growing selection" with no number so it stays true, but do not publish until that review is done |
+| Not touched | app code, assets, tests |
+
+**NOT verified:** CI of AT and AU.
+
+### 2026-12-18 — Round AW (premium tier plan; documentation only)
+
+**Context:** the owner asked whether to add a server with a free database (no login for free users, login only for paid users) and whether Play would block it. Answer given: Play does not block servers, but accounts trigger the in-app plus web account-deletion rules (even if free users never log in), paid unlocks of app features must use Google Play Billing, and a server breaks the no-INTERNET / nothing-leaves-the-device promises; the content is small enough to ship in the app. Decision (owner: "continue with your suggestion"): **no server, no accounts**; premium later as a one-time Play Billing unlock stored on the phone.
+
+| Piece | Detail |
+|---|---|
+| New file | `PREMIUM_TIER_PLAN.md`: principles, proposed Plus features, pricing hypotheses, technical design, the one risk to spike first (BILLING permission vs the no-INTERNET checks), policy paperwork, phases, why no server |
+| Checks seen | `check_release_readiness.py` forbids "billing" in the dependencies and `check_merged_manifest.py` forbids `com.android.vending.BILLING` on purpose; both must be updated in phase 1, before any billing code |
+| Repo state found | `origin/main` ends at Round AT (6d273c7): **Rounds AU (Gita batch 5, content v8) and AV (listing text) are NOT pushed yet**; this zip is a full mirror and includes them. The owner's "builds are green" therefore covers up to AT |
+| Not touched | app code, assets, tests |
+
+**NOT verified:** CI of AU and AV. Billing details (library version, Data safety wording for purchase history, per-country pricing) must be checked against current Play documentation when phase 1 starts.
+
 ---
 
 ## What's Next (as of this session)
