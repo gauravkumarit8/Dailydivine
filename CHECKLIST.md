@@ -1738,6 +1738,20 @@ The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with
 
 **NOT verified:** compile and device; none of the meanings of batches 2 to 7 is reviewed by the owner yet.
 
+### 2026-12-22 — Round AZ (Gita in Hindi: chapters 5, 6 and 7 finished)
+
+**Context:** the owner asked not to be asked about builds every time ("when it fails I will mention it here") and to complete the Gita in Hindi. CI result of AU to AY not reported, taken as fine unless reported.
+
+| Piece | Detail |
+|---|---|
+| Batch 8 | `tools/gita/gita_batch8.json`: the 57 passages of chapters 5 to 7 without a meaning. 35 daily verses, 22 reader-only (Arjuna's questions, seat and posture lines, sentences that only end in the next verse, technical terms, lines about other gods or people). Matches the pack-generated candidate list exactly. Review file `gita_batch8_review.md` |
+| Builder | content version 11 |
+| Effect | meanings 292 -> 349 per pack; daily rows 289 -> 324 (ids 1101 to 1424) |
+| Tests | `GitaCorpusAndPacksTest` count 292 -> 349 |
+| Plan | `GITA_COMPLETION_PLAN.md`: 352 passages left (351 to write); chapters 1 and 8 to 18 remain |
+
+**NOT verified:** compile and device; batches 2 to 8 unreviewed by the owner.
+
 ---
 
 ## What's Next (as of this session)

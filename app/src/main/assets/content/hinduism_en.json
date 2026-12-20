@@ -1,32 +1,32 @@
 {
   "religion": "Hinduism",
   "language": "en",
-  "version": 10,
+  "version": 11,
   "source": "The Song Celestial (Bhagavad-Gita), tr. Sir Edwin Arnold, 1885 (public domain; Project Gutenberg #2388), plus Bhagavad Gita verses: Sanskrit text (public domain) with English meanings written for DailyDivine.",
   "categories": [
     {
       "id": 111,
       "name": "Wisdom of the Soul",
       "icon": "book_gita",
-      "verseCount": 68
+      "verseCount": 82
     },
     {
       "id": 112,
       "name": "Duty & Action",
       "icon": "book_gita",
-      "verseCount": 63
+      "verseCount": 67
     },
     {
       "id": 113,
       "name": "Peace & Self-Mastery",
       "icon": "book_gita",
-      "verseCount": 83
+      "verseCount": 92
     },
     {
       "id": 114,
       "name": "Devotion & Virtue",
       "icon": "book_gita",
-      "verseCount": 75
+      "verseCount": 83
     }
   ],
   "verses": [
@@ -2629,6 +2629,321 @@
       "originalText": "न कर्मणामनारम्भान्नैष्कर्म्यं पुरुषोऽश्नुते ।\nन च संन्यसनादेव सिद्धिं समधिगच्छति ॥",
       "translatedText": "No one reaches freedom from action by simply not acting, and no one reaches perfection by giving up work alone.",
       "sourceReference": "Bhagavad Gita 3.4",
+      "tags": "gita"
+    },
+    {
+      "id": 1390,
+      "categoryId": 111,
+      "dayNumber": 290,
+      "originalText": "अपरेयमितस्त्वन्यां प्रकृतिं विद्धि मे पराम् ।\nजीवभूतां महाबाहो ययेदं धार्यते जगत् ॥",
+      "translatedText": "This is the lower nature. Know My other, higher nature, the life that holds up the whole world, mighty-armed one.",
+      "sourceReference": "Bhagavad Gita 7.5",
+      "tags": "gita"
+    },
+    {
+      "id": 1391,
+      "categoryId": 113,
+      "dayNumber": 291,
+      "originalText": "पूर्वाभ्यासेन तेनैव ह्रियते ह्यवशोऽपि सः ।\nजिज्ञासुरपि योगस्य शब्दब्रह्मातिवर्तते ॥",
+      "translatedText": "By that earlier practice the person is carried on even without choosing; even one who only wishes to know yoga goes beyond the words of the Vedas.",
+      "sourceReference": "Bhagavad Gita 6.44",
+      "tags": "gita"
+    },
+    {
+      "id": 1392,
+      "categoryId": 114,
+      "dayNumber": 292,
+      "originalText": "बलं बलवतां चाहं कामरागविवर्जितम् ।\nधर्माविरुद्धो भूतेषु कामोऽस्मि भरतर्षभ ॥",
+      "translatedText": "Of the strong I am the strength that has no desire or attachment; in beings I am the desire that does not go against what is right, best of the Bharatas.",
+      "sourceReference": "Bhagavad Gita 7.11",
+      "tags": "gita"
+    },
+    {
+      "id": 1393,
+      "categoryId": 111,
+      "dayNumber": 293,
+      "originalText": "न कर्तृत्वं न कर्माणि लोकस्य सृजति प्रभुः ।\nन कर्मफलसंयोगं स्वभावस्तु प्रवर्तते ॥",
+      "translatedText": "The Lord of the world does not create the sense of being the doer, nor actions, nor the link between action and its result; it is nature that works.",
+      "sourceReference": "Bhagavad Gita 5.14",
+      "tags": "gita"
+    },
+    {
+      "id": 1394,
+      "categoryId": 112,
+      "dayNumber": 294,
+      "originalText": "अनाश्रितः कर्मफलं कार्यं कर्म करोति यः ।\nस संन्यासी च योगी च न निरग्निर्न चाक्रियः ॥",
+      "translatedText": "One who does the work that must be done without depending on its fruit is a renouncer and a yogi, not one who has merely given up the sacred fire and the ceremonies.",
+      "sourceReference": "Bhagavad Gita 6.1",
+      "tags": "gita"
+    },
+    {
+      "id": 1395,
+      "categoryId": 113,
+      "dayNumber": 295,
+      "originalText": "यदा हि नेन्द्रियार्थेषु न कर्मस्वनुषज्जते ।\nसर्वसङ्कल्पसंन्यासी योगारूढस्तदोच्यते ॥",
+      "translatedText": "When one is no longer attached to sense objects or to actions, and has given up all plans and wishes, that person is said to be established in yoga.",
+      "sourceReference": "Bhagavad Gita 6.4",
+      "tags": "gita"
+    },
+    {
+      "id": 1396,
+      "categoryId": 111,
+      "dayNumber": 296,
+      "originalText": "तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः ।\nगच्छन्त्यपुनरावृत्तिं ज्ञाननिर्धूतकल्मषाः ॥",
+      "translatedText": "Thinking of That, absorbed in That, set on That, devoted to That, they go to a state from which there is no return, their faults washed away by knowledge.",
+      "sourceReference": "Bhagavad Gita 5.17",
+      "tags": "gita"
+    },
+    {
+      "id": 1397,
+      "categoryId": 114,
+      "dayNumber": 297,
+      "originalText": "पुण्यो गन्धः पृथिव्यां च तेजश्चास्मि विभावसौ ।\nजीवनं सर्वभूतेषु तपश्चास्मि तपस्विषु ॥",
+      "translatedText": "I am the sweet fragrance of the earth and the brightness in fire; I am life in all beings and the austerity of those who practise it.",
+      "sourceReference": "Bhagavad Gita 7.9",
+      "tags": "gita"
+    },
+    {
+      "id": 1398,
+      "categoryId": 111,
+      "dayNumber": 298,
+      "originalText": "ये चैव सात्त्विका भावा राजसास्तामसाश्च ये ।\nमत्त एवेति तान्विद्धि नत्वहं तेषु ते मयि ॥",
+      "translatedText": "Whatever states are of goodness, passion or dullness, know that they come from Me; I am not in them, but they are in Me.",
+      "sourceReference": "Bhagavad Gita 7.12",
+      "tags": "gita"
+    },
+    {
+      "id": 1399,
+      "categoryId": 113,
+      "dayNumber": 299,
+      "originalText": "शक्नोतीहैव यः सोढुं प्राक्शरीरविमोक्षणात् ।\nकामक्रोधोद्भवं वेगं स युक्तः स सुखी नरः ॥",
+      "translatedText": "One who can bear, here and now before leaving the body, the force of desire and anger is a yogi and a happy person.",
+      "sourceReference": "Bhagavad Gita 5.23",
+      "tags": "gita"
+    },
+    {
+      "id": 1400,
+      "categoryId": 114,
+      "dayNumber": 300,
+      "originalText": "मय्यासक्तमनाः पार्थ योगं युञ्जन्मदाश्रयः ।\nअसंशयं समग्रं मां यथा ज्ञास्यसि तच्छृणु ॥",
+      "translatedText": "Krishna said: With your mind on Me, practising yoga and taking refuge in Me, hear how you will know Me fully and without doubt.",
+      "sourceReference": "Bhagavad Gita 7.1",
+      "tags": "gita"
+    },
+    {
+      "id": 1401,
+      "categoryId": 111,
+      "dayNumber": 301,
+      "originalText": "त्रिभिर्गुणमयैर्भावैरेभिः सर्वमिदं जगत् ।\nमोहितं नाभिजानाति मामेभ्यः परमव्ययम् ॥",
+      "translatedText": "Deluded by these three kinds of states made of the qualities, the whole world does not know Me, who am beyond them and unchanging.",
+      "sourceReference": "Bhagavad Gita 7.13",
+      "tags": "gita"
+    },
+    {
+      "id": 1402,
+      "categoryId": 112,
+      "dayNumber": 302,
+      "originalText": "संन्यासः कर्मयोगश्च निःश्रेयसकरावुभौ ।\nतयोस्तु कर्मसंन्यासात्कर्मयोगो विशिष्यते ॥",
+      "translatedText": "Giving up action and the yoga of action both lead to the highest good, but of the two, the yoga of action is better than giving up action.",
+      "sourceReference": "Bhagavad Gita 5.2",
+      "tags": "gita"
+    },
+    {
+      "id": 1403,
+      "categoryId": 113,
+      "dayNumber": 303,
+      "originalText": "ज्ञेयः स नित्यसंन्यासी यो न द्वेष्टि न काङ्क्षति ।\nनिर्द्वन्द्वो हि महाबाहो सुखं बन्धात्प्रमुच्यते ॥",
+      "translatedText": "One who neither hates nor craves should be known as a constant renouncer; free from the pairs of opposites, mighty-armed one, such a person is easily freed from bondage.",
+      "sourceReference": "Bhagavad Gita 5.3",
+      "tags": "gita"
+    },
+    {
+      "id": 1404,
+      "categoryId": 111,
+      "dayNumber": 304,
+      "originalText": "नाहं प्रकाशः सर्वस्य योगमायासमावृतः ।\nमूढोऽयं नाभिजानाति लोको मामजमव्ययम् ॥",
+      "translatedText": "I am not clear to everyone, since I am veiled by My own power of illusion. This deluded world does not know Me, unborn and unchanging.",
+      "sourceReference": "Bhagavad Gita 7.25",
+      "tags": "gita"
+    },
+    {
+      "id": 1405,
+      "categoryId": 114,
+      "dayNumber": 305,
+      "originalText": "जरामरणमोक्षाय मामाश्रित्य यतन्ति ये ।\nते ब्रह्म तद्विदुः कृत्स्नमध्यात्मं कर्म चाखिलम् ॥",
+      "translatedText": "Those who take refuge in Me and strive to be free from old age and death know the Eternal, the whole knowledge of the Self and all action.",
+      "sourceReference": "Bhagavad Gita 7.29",
+      "tags": "gita"
+    },
+    {
+      "id": 1406,
+      "categoryId": 111,
+      "dayNumber": 306,
+      "originalText": "ज्ञानं तेऽहं सविज्ञानमिदं वक्ष्याम्यशेषतः ।\nयज्ज्ञात्वा नेह भूयोऽन्यज्ज्ञातव्यमवशिष्यते ॥",
+      "translatedText": "I will tell you this knowledge together with its experience, completely; after knowing it nothing more remains to be known here.",
+      "sourceReference": "Bhagavad Gita 7.2",
+      "tags": "gita"
+    },
+    {
+      "id": 1407,
+      "categoryId": 113,
+      "dayNumber": 307,
+      "originalText": "चञ्चलं हि मनः कृष्ण प्रमाथि बलवद्दृढम् ।\nतस्याहं निग्रहं मन्ये वायोरिव सुदुष्करम् ॥",
+      "translatedText": "The mind is restless, Krishna, turbulent, strong and stubborn; I think holding it back is as hard as holding back the wind.",
+      "sourceReference": "Bhagavad Gita 6.34",
+      "tags": "gita"
+    },
+    {
+      "id": 1408,
+      "categoryId": 111,
+      "dayNumber": 308,
+      "originalText": "सांख्ययोगौ पृथग्बालाः प्रवदन्ति न पण्डिताः ।\nएकमप्यास्थितः सम्यगुभयोर्विन्दते फलम् ॥",
+      "translatedText": "Only the childish, not the wise, say that knowledge and the yoga of action are different. One who is truly established in either one gains the fruit of both.",
+      "sourceReference": "Bhagavad Gita 5.4",
+      "tags": "gita"
+    },
+    {
+      "id": 1409,
+      "categoryId": 114,
+      "dayNumber": 309,
+      "originalText": "बीजं मां सर्वभूतानां विद्धि पार्थ सनातनम् ।\nबुद्धिर्बुद्धिमतामस्मि तेजस्तेजस्विनामहम् ॥",
+      "translatedText": "Know Me as the eternal seed of all beings, Partha. I am the intelligence of the intelligent and the splendour of the splendid.",
+      "sourceReference": "Bhagavad Gita 7.10",
+      "tags": "gita"
+    },
+    {
+      "id": 1410,
+      "categoryId": 111,
+      "dayNumber": 310,
+      "originalText": "एतद्योनीनि भूतानि सर्वाणीत्युपधारय ।\nअहं कृत्स्नस्य जगतः प्रभवः प्रलयस्तथा ॥",
+      "translatedText": "Know that all beings come from these two natures. I am the source of the whole world and also where it ends.",
+      "sourceReference": "Bhagavad Gita 7.6",
+      "tags": "gita"
+    },
+    {
+      "id": 1411,
+      "categoryId": 113,
+      "dayNumber": 311,
+      "originalText": "इच्छाद्वेषसमुत्थेन द्वन्द्वमोहेन भारत ।\nसर्वभूतानि संमोहं सर्गे यान्ति परन्तप ॥",
+      "translatedText": "By the confusion of the pairs of opposites born of liking and disliking, Bharata, all beings in the world are deluded from birth.",
+      "sourceReference": "Bhagavad Gita 7.27",
+      "tags": "gita"
+    },
+    {
+      "id": 1412,
+      "categoryId": 112,
+      "dayNumber": 312,
+      "originalText": "संन्यासस्तु महाबाहो दुःखमाप्तुमयोगतः ।\nयोगयुक्तो मुनिर्ब्रह्म नचिरेणाधिगच्छति ॥",
+      "translatedText": "But without yoga, mighty-armed one, giving up action is hard to reach; the sage who is joined to yoga reaches the Eternal quickly.",
+      "sourceReference": "Bhagavad Gita 5.6",
+      "tags": "gita"
+    },
+    {
+      "id": 1413,
+      "categoryId": 111,
+      "dayNumber": 313,
+      "originalText": "सर्वकर्माणि मनसा संन्यस्यास्ते सुखं वशी ।\nनवद्वारे पुरे देही नैव कुर्वन्न कारयन् ॥",
+      "translatedText": "Giving up all actions in the mind, the embodied one rests happily in the city of nine gates, neither acting nor causing action.",
+      "sourceReference": "Bhagavad Gita 5.13",
+      "tags": "gita"
+    },
+    {
+      "id": 1414,
+      "categoryId": 114,
+      "dayNumber": 314,
+      "originalText": "रसोऽहमप्सु कौन्तेय प्रभास्मि शशिसूर्ययोः ।\nप्रणवः सर्ववेदेषु शब्दः खे पौरुषं नृषु ॥",
+      "translatedText": "I am the taste in water, Kaunteya, the light in the moon and sun, the sacred syllable Om in all the Vedas, the sound in space and the vigour in people.",
+      "sourceReference": "Bhagavad Gita 7.8",
+      "tags": "gita"
+    },
+    {
+      "id": 1415,
+      "categoryId": 113,
+      "dayNumber": 315,
+      "originalText": "यं संन्यासमिति प्राहुर्योगं तं विद्धि पाण्डव ।\nन ह्यसंन्यस्तसङ्कल्पो योगी भवति कश्चन ॥",
+      "translatedText": "What is called renunciation, know that to be yoga, Pandava; no one becomes a yogi without giving up the plans and wishes of the mind.",
+      "sourceReference": "Bhagavad Gita 6.2",
+      "tags": "gita"
+    },
+    {
+      "id": 1416,
+      "categoryId": 111,
+      "dayNumber": 316,
+      "originalText": "एतन्मे संशयं कृष्ण छेत्तुमर्हस्यशेषतः ।\nत्वदन्यः संशयस्यास्य छेत्ता न ह्युपपद्यते ॥",
+      "translatedText": "Krishna, please remove this doubt of mine completely; there is no one but You who can remove it.",
+      "sourceReference": "Bhagavad Gita 6.39",
+      "tags": "gita"
+    },
+    {
+      "id": 1417,
+      "categoryId": 114,
+      "dayNumber": 317,
+      "originalText": "उदाराः सर्व एवैते ज्ञानी त्वात्मैव मे मतम् ।\nआस्थितः स हि युक्तात्मा मामेवानुत्तमां गतिम् ॥",
+      "translatedText": "All of these are noble, but the wise one I regard as My very self; steady in mind, that one rests in Me as the highest goal.",
+      "sourceReference": "Bhagavad Gita 7.18",
+      "tags": "gita"
+    },
+    {
+      "id": 1418,
+      "categoryId": 111,
+      "dayNumber": 318,
+      "originalText": "नादत्ते कस्यचित्पापं न चैव सुकृतं विभुः ।\nअज्ञानेनावृतं ज्ञानं तेन मुह्यन्ति जन्तवः ॥",
+      "translatedText": "The Lord takes on no one's good or bad deeds. Knowledge is covered by ignorance, and by that people are deluded.",
+      "sourceReference": "Bhagavad Gita 5.15",
+      "tags": "gita"
+    },
+    {
+      "id": 1419,
+      "categoryId": 113,
+      "dayNumber": 319,
+      "originalText": "आरुरुक्षोर्मुनेर्योगं कर्म कारणमुच्यते ।\nयोगारूढस्य तस्यैव शमः कारणमुच्यते ॥",
+      "translatedText": "For the sage who wants to climb to yoga, action is said to be the means; for the same one, once established in yoga, calm is said to be the means.",
+      "sourceReference": "Bhagavad Gita 6.3",
+      "tags": "gita"
+    },
+    {
+      "id": 1420,
+      "categoryId": 112,
+      "dayNumber": 320,
+      "originalText": "कायेन मनसा बुद्ध्या केवलैरिन्द्रियैरपि ।\nयोगिनः कर्म कुर्वन्ति सङ्गं त्यक्त्वाऽऽत्मशुद्धये ॥",
+      "translatedText": "Yogis, giving up attachment, act with the body, mind, intellect and even the senses, only to purify themselves.",
+      "sourceReference": "Bhagavad Gita 5.11",
+      "tags": "gita"
+    },
+    {
+      "id": 1421,
+      "categoryId": 111,
+      "dayNumber": 321,
+      "originalText": "वेदाहं समतीतानि वर्तमानानि चार्जुन ।\nभविष्याणि च भूतानि मां तु वेद न कश्चन ॥",
+      "translatedText": "I know the beings of the past, the present and the future, Arjuna, but no one knows Me.",
+      "sourceReference": "Bhagavad Gita 7.26",
+      "tags": "gita"
+    },
+    {
+      "id": 1422,
+      "categoryId": 114,
+      "dayNumber": 322,
+      "originalText": "येषां त्वन्तगतं पापं जनानां पुण्यकर्मणाम् ।\nते द्वन्द्वमोहनिर्मुक्ता भजन्ते मां दृढव्रताः ॥",
+      "translatedText": "But those whose wrongdoing has ended, who act rightly, freed from the delusion of the pairs, worship Me with firm vows.",
+      "sourceReference": "Bhagavad Gita 7.28",
+      "tags": "gita"
+    },
+    {
+      "id": 1423,
+      "categoryId": 113,
+      "dayNumber": 323,
+      "originalText": "तत्र तं बुद्धिसंयोगं लभते पौर्वदेहिकम् ।\nयतते च ततो भूयः संसिद्धौ कुरुनन्दन ॥",
+      "translatedText": "There the person regains the understanding from the earlier life, and from that point strives again toward perfection, joy of the Kurus.",
+      "sourceReference": "Bhagavad Gita 6.43",
+      "tags": "gita"
+    },
+    {
+      "id": 1424,
+      "categoryId": 111,
+      "dayNumber": 324,
+      "originalText": "यत्सांख्यैः प्राप्यते स्थानं तद्योगैरपि गम्यते ।\nएकं सांख्यं च योगं च यः पश्यति स पश्यति ॥",
+      "translatedText": "The place reached by the people of knowledge is reached by those of action too. One who sees knowledge and the yoga of action as one truly sees.",
+      "sourceReference": "Bhagavad Gita 5.5",
       "tags": "gita"
     }
   ]

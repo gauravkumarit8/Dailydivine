@@ -6,7 +6,7 @@ Owner decision: finish the Gita content for all verses and all languages BEFORE 
 - The reader: all 18 chapters, 701 passages, Sanskrit (gita/gita, Unlicense) and Besant's 1922 English for every passage, with search and read-aloud.
 
 ## 2. Plain-words meanings in English and Hindi (our own, reviewed by the owner)
-Done after Round AY: **292 of 701** passages (batches 1 to 7). Remaining: **409**, of which one is left out on purpose (3.35, "own duty" can be misread as "stay in your own religion"), so **408 to write**, about 8 more batches of about 50.
+Done after Round AZ: **349 of 701** passages (batches 1 to 8). Remaining: **352**, of which one is left out on purpose (3.35, "own duty" can be misread as "stay in your own religion"), so **351 to write**, about 6 more batches of about 55.
 
 | Chapter | Passages | Still without a meaning |
 |---|---|---|
@@ -14,9 +14,9 @@ Done after Round AY: **292 of 701** passages (batches 1 to 7). Remaining: **409*
 | 2 | 72 | 0 (done in batch 6) |
 | 3 | 43 | 1 (3.35, left out on purpose) |
 | 4 | 42 | 0 (done in batch 7) |
-| 5 | 29 | 15 |
-| 6 | 47 | 19 |
-| 7 | 30 | 23 |
+| 5 | 29 | 0 (done in batch 8) |
+| 6 | 47 | 0 (done in batch 8) |
+| 7 | 30 | 0 (done in batch 8) |
 | 8 | 28 | 21 |
 | 9 | 34 | 23 |
 | 10 | 42 | 36 |
@@ -32,7 +32,7 @@ Done after Round AY: **292 of 701** passages (batches 1 to 7). Remaining: **409*
 Rules for the rest:
 - A meaning may be **reader only** (`"daily": false` in the batch file): it appears in the Gita reader and in all packs but does not become a daily verse. Use it for the battle setting (chapter 1, the lists of warriors and conch shells), arguments about fighting, long lists (the manifestations in chapter 10, the cosmic vision in chapter 11), questions, and lines that can be misread standing alone. Daily verses stay the ones that read well on a wallpaper.
 - Candidates are taken from a list generated from the built pack (`assets/gita/tr/en-dailydivine.json`), never from memory (this caused duplicates three times; the builder's duplicate check catches them).
-- Each batch ships with a review file, Hindi first. Unreviewed so far: batches 2 to 7.
+- Each batch ships with a review file, Hindi first. Unreviewed so far: batches 2 to 8.
 
 ## 3. Other languages
 The menus stay English; only the verses can appear in another language (owner decision). A language is one more pack file (`assets/gita/tr/<id>.json` plus `index.json` and `LanguageSupport`), so the code work per language is small. **The work is the text.**
@@ -46,7 +46,7 @@ Leads to CHECK, none verified, none to be used before checking the licence and t
 What I need from the owner for each extra language: do you have a reviewer, and which language first? Without that answer the plan stops at Hindi.
 
 ## 4. Order of work
-1. Finish English + Hindi meanings: chapters 5 to 18 remain (next: chapters 5 and 6, then 7 to 9), with review files.
+1. Finish English + Hindi meanings: chapters 1 and 8 to 18 remain (next: 8 and 9, then 10 and 11, 12 to 14, 15 to 17, 18, and chapter 1 last), with review files.
 2. Owner reviews in batches; fixes are applied in one pass.
 3. Per-language research (source and reviewer) once the owner names the languages.
 4. Then the premium tier (PREMIUM_TIER_PLAN.md).

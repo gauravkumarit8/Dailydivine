@@ -92,7 +92,7 @@ counts = {}
 for v in vs: counts[v['categoryId']] = counts.get(v['categoryId'], 0) + 1
 for c in doc['categories']: c['verseCount'] = counts[c['id']]
 doc['verses'] = vs
-doc['version'] = 10  # 10: batch 7 added (9: batch 6, reader-only flag; 8: batch 5; 7: batch 4; 6: batch 3; 5: Sanskrit conjunct spelling fixed, batch 2)
+doc['version'] = 11  # 11: batch 8 added (10: batch 7; 9: batch 6, reader-only flag; 8: batch 5; 7: batch 4; 6: batch 3; 5: Sanskrit conjunct spelling fixed, batch 2)
 doc['source'] = ('The Song Celestial (Bhagavad-Gita), tr. Sir Edwin Arnold, 1885 (public domain; Project Gutenberg #2388), '
                  'plus Bhagavad Gita verses: Sanskrit text (public domain) with English meanings written for DailyDivine.')
 json.dump(doc, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
