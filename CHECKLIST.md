@@ -1724,6 +1724,20 @@ The owner confirmed Rounds AO and AP are applied; `main` = 060471e (checked with
 
 **NOT verified:** compile and device (CI result of AU to AX unknown).
 
+### 2026-12-20 — Round AY (Gita completion: chapters 3 and 4 finished)
+
+**Context:** the owner said "continue" (finish the Gita first, then premium). CI for AU to AX not yet reported.
+
+| Piece | Detail |
+|---|---|
+| Batch 7 | `tools/gita/gita_batch7.json`: the 50 passages of chapters 3 and 4 that had no meaning (all but 3.35, left out on purpose). 24 are daily verses, 26 reader-only (Arjuna's questions, the arguments about fighting, ritual-sacrifice lists 4.25-4.32, 3.24 and 4.13 about the social orders, 3.30 which ends with "fight"). Generated candidate list = built pack vs corpus; the batch matches it exactly (no collisions, nothing missing). Review file `gita_batch7_review.md` |
+| Builder | content version 10 |
+| Effect | meanings 242 -> 292 per pack; daily rows 265 -> 289 (ids 1101 to 1389) |
+| Tests | `GitaCorpusAndPacksTest` count 242 -> 292 |
+| Plan | `GITA_COMPLETION_PLAN.md` updated: 409 passages without a meaning, 408 to write, chapters 5 to 18 left |
+
+**NOT verified:** compile and device; none of the meanings of batches 2 to 7 is reviewed by the owner yet.
+
 ---
 
 ## What's Next (as of this session)

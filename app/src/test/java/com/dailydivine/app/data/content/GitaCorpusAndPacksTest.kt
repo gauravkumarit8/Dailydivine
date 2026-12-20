@@ -70,7 +70,7 @@ class GitaCorpusAndPacksTest {
         assertEquals("Besant covers every passage", corpusIds, byId.getValue("en-besant-1922").verses.keys)
         val en = byId.getValue("en-dailydivine").verses.keys
         val hi = byId.getValue("hi-dailydivine").verses.keys
-        assertEquals(242, en.size) // 49, 46, 43, 40 and 31 in batches 1 to 5, 33 in batch 6 (10 of them daily verses)
+        assertEquals(292, en.size) // 49, 46, 43, 40 and 31 in batches 1 to 5, 33 in batch 6, 50 in batch 7 (some are reader-only)
         assertEquals("our English and Hindi meanings are written and reviewed together", en, hi)
         assertFalse("3.35 is deliberately without a plain-words meaning", "3.35" in en)
     }

@@ -1,32 +1,32 @@
 {
   "religion": "Hinduism",
   "language": "en",
-  "version": 9,
+  "version": 10,
   "source": "The Song Celestial (Bhagavad-Gita), tr. Sir Edwin Arnold, 1885 (public domain; Project Gutenberg #2388), plus Bhagavad Gita verses: Sanskrit text (public domain) with English meanings written for DailyDivine.",
   "categories": [
     {
       "id": 111,
       "name": "Wisdom of the Soul",
       "icon": "book_gita",
-      "verseCount": 64
+      "verseCount": 68
     },
     {
       "id": 112,
       "name": "Duty & Action",
       "icon": "book_gita",
-      "verseCount": 49
+      "verseCount": 63
     },
     {
       "id": 113,
       "name": "Peace & Self-Mastery",
       "icon": "book_gita",
-      "verseCount": 78
+      "verseCount": 83
     },
     {
       "id": 114,
       "name": "Devotion & Virtue",
       "icon": "book_gita",
-      "verseCount": 74
+      "verseCount": 75
     }
   ],
   "verses": [
@@ -2413,6 +2413,222 @@
       "originalText": "अथ चैनं नित्यजातं नित्यं वा मन्यसे मृतम् ।\nतथापि त्वं महाबाहो नैवं शोचितुमर्हसि ॥",
       "translatedText": "And even if you think of it as being born again and again and dying again and again, still, mighty-armed one, you should not grieve.",
       "sourceReference": "Bhagavad Gita 2.26",
+      "tags": "gita"
+    },
+    {
+      "id": 1366,
+      "categoryId": 112,
+      "dayNumber": 266,
+      "originalText": "ये मे मतमिदं नित्यमनुतिष्ठन्ति मानवाः ।\nश्रद्धावन्तोऽनसूयन्तो मुच्यन्ते तेऽपि कर्मभिः ॥",
+      "translatedText": "Those who always follow this teaching of Mine with faith and without finding fault are also freed from the bondage of action.",
+      "sourceReference": "Bhagavad Gita 3.31",
+      "tags": "gita"
+    },
+    {
+      "id": 1367,
+      "categoryId": 113,
+      "dayNumber": 267,
+      "originalText": "धूमेनाव्रियते वह्निर्यथाऽऽदर्शो मलेन च ।\nयथोल्बेनावृतो गर्भस्तथा तेनेदमावृतम् ॥",
+      "translatedText": "As fire is covered by smoke, a mirror by dust, and an unborn child by the womb, so this is covered by desire.",
+      "sourceReference": "Bhagavad Gita 3.38",
+      "tags": "gita"
+    },
+    {
+      "id": 1368,
+      "categoryId": 112,
+      "dayNumber": 268,
+      "originalText": "इष्टान्भोगान्हि वो देवा दास्यन्ते यज्ञभाविताः ।\nतैर्दत्तानप्रदायैभ्यो यो भुङ्क्ते स्तेन एव सः ॥",
+      "translatedText": "\"Nourished by sacrifice, the gods will give you the enjoyments you wish for.\" One who enjoys what they give without giving anything back is a thief.",
+      "sourceReference": "Bhagavad Gita 3.12",
+      "tags": "gita"
+    },
+    {
+      "id": 1369,
+      "categoryId": 111,
+      "dayNumber": 269,
+      "originalText": "नैव तस्य कृतेनार्थो नाकृतेनेह कश्चन ।\nन चास्य सर्वभूतेषु कश्चिदर्थव्यपाश्रयः ॥",
+      "translatedText": "For such a person there is nothing to gain by acting in this world and nothing to lose by not acting, and no need to depend on any being for anything.",
+      "sourceReference": "Bhagavad Gita 3.18",
+      "tags": "gita"
+    },
+    {
+      "id": 1370,
+      "categoryId": 112,
+      "dayNumber": 270,
+      "originalText": "न मे पार्थास्ति कर्तव्यं त्रिषु लोकेषु किञ्चन ।\nनानवाप्तमवाप्तव्यं वर्त एव च कर्मणि ॥",
+      "translatedText": "There is nothing in the three worlds that I must do, Partha, and nothing I have not obtained that I need to obtain; yet I keep working.",
+      "sourceReference": "Bhagavad Gita 3.22",
+      "tags": "gita"
+    },
+    {
+      "id": 1371,
+      "categoryId": 112,
+      "dayNumber": 271,
+      "originalText": "किं कर्म किमकर्मेति कवयोऽप्यत्र मोहिताः ।\nतत्ते कर्म प्रवक्ष्यामि यज्ज्ञात्वा मोक्ष्यसेऽशुभात् ॥",
+      "translatedText": "What is action and what is inaction? Even the wise are confused about this. I will tell you what action is, and knowing it you will be freed from evil.",
+      "sourceReference": "Bhagavad Gita 4.16",
+      "tags": "gita"
+    },
+    {
+      "id": 1372,
+      "categoryId": 113,
+      "dayNumber": 272,
+      "originalText": "एवं बुद्धेः परं बुद्ध्वा संस्तभ्यात्मानमात्मना ।\nजहि शत्रुं महाबाहो कामरूपं दुरासदम् ॥",
+      "translatedText": "Knowing the Self to be higher than the intellect, steady the mind with the Self, and put an end to this hard-to-grasp enemy that takes the form of desire, mighty-armed one.",
+      "sourceReference": "Bhagavad Gita 3.43",
+      "tags": "gita"
+    },
+    {
+      "id": 1373,
+      "categoryId": 112,
+      "dayNumber": 273,
+      "originalText": "कर्मणो ह्यपि बोद्धव्यं बोद्धव्यं च विकर्मणः ।\nअकर्मणश्च बोद्धव्यं गहना कर्मणो गतिः ॥",
+      "translatedText": "One must understand action, understand wrong action, and understand inaction; the way of action is hard to see.",
+      "sourceReference": "Bhagavad Gita 4.17",
+      "tags": "gita"
+    },
+    {
+      "id": 1374,
+      "categoryId": 111,
+      "dayNumber": 274,
+      "originalText": "यस्त्वात्मरतिरेव स्यादात्मतृप्तश्च मानवः ।\nआत्मन्येव च सन्तुष्टस्तस्य कार्यं न विद्यते ॥",
+      "translatedText": "But one who delights in the Self alone, is satisfied in the Self and content in the Self, has no duty left to do.",
+      "sourceReference": "Bhagavad Gita 3.17",
+      "tags": "gita"
+    },
+    {
+      "id": 1375,
+      "categoryId": 112,
+      "dayNumber": 275,
+      "originalText": "निराशीर्यतचित्तात्मा त्यक्तसर्वपरिग्रहः ।\nशारीरं केवलं कर्म कुर्वन्नाप्नोति किल्बिषम् ॥",
+      "translatedText": "Free of expectation, with mind and self controlled and every possession given up, doing only what the body must do, one commits no sin.",
+      "sourceReference": "Bhagavad Gita 4.21",
+      "tags": "gita"
+    },
+    {
+      "id": 1376,
+      "categoryId": 112,
+      "dayNumber": 276,
+      "originalText": "न बुद्धिभेदं जनयेदज्ञानां कर्मसङ्गिनाम् ।\nजोषयेत्सर्वकर्माणि विद्वान् युक्तः समाचरन् ॥",
+      "translatedText": "The wise should not unsettle the minds of those who are attached to action and do not know better; acting in harmony themselves, they should inspire others to do all their work well.",
+      "sourceReference": "Bhagavad Gita 3.26",
+      "tags": "gita"
+    },
+    {
+      "id": 1377,
+      "categoryId": 113,
+      "dayNumber": 277,
+      "originalText": "कर्मेन्द्रियाणि संयम्य य आस्ते मनसा स्मरन् ।\nइन्द्रियार्थान्विमूढात्मा मिथ्याचारः स उच्यते ॥",
+      "translatedText": "One who sits holding back the organs of action but keeps thinking of the objects of the senses is deluded, and is called a pretender.",
+      "sourceReference": "Bhagavad Gita 3.6",
+      "tags": "gita"
+    },
+    {
+      "id": 1378,
+      "categoryId": 114,
+      "dayNumber": 278,
+      "originalText": "अजोऽपि सन्नव्ययात्मा भूतानामीश्वरोऽपि सन् ।\nप्रकृतिं स्वामधिष्ठाय संभवाम्यात्ममायया ॥",
+      "translatedText": "Though unborn and unchanging, and the Lord of all beings, I rest on My own nature and take birth through My own power.",
+      "sourceReference": "Bhagavad Gita 4.6",
+      "tags": "gita"
+    },
+    {
+      "id": 1379,
+      "categoryId": 112,
+      "dayNumber": 279,
+      "originalText": "लोकेऽस्मिन्द्विविधा निष्ठा पुरा प्रोक्ता मयानघ ।\nज्ञानयोगेन सांख्यानां कर्मयोगेन योगिनाम् ॥",
+      "translatedText": "In this world there are two paths, as I said before, sinless one: the path of knowledge for the contemplatives, and the path of action for those who act.",
+      "sourceReference": "Bhagavad Gita 3.3",
+      "tags": "gita"
+    },
+    {
+      "id": 1380,
+      "categoryId": 112,
+      "dayNumber": 280,
+      "originalText": "एवं ज्ञात्वा कृतं कर्म पूर्वैरपि मुमुक्षुभिः ।\nकुरु कर्मैव तस्मात्त्वं पूर्वैः पूर्वतरं कृतम् ॥",
+      "translatedText": "Knowing this, those who sought liberation in earlier times also acted. So you too should act, as the ancients did before.",
+      "sourceReference": "Bhagavad Gita 4.15",
+      "tags": "gita"
+    },
+    {
+      "id": 1381,
+      "categoryId": 111,
+      "dayNumber": 281,
+      "originalText": "तत्त्ववित्तु महाबाहो गुणकर्मविभागयोः ।\nगुणा गुणेषु वर्तन्त इति मत्वा न सज्जते ॥",
+      "translatedText": "But one who knows the truth about the qualities and their actions, thinking \"the qualities work among the qualities\", is not attached.",
+      "sourceReference": "Bhagavad Gita 3.28",
+      "tags": "gita"
+    },
+    {
+      "id": 1382,
+      "categoryId": 112,
+      "dayNumber": 282,
+      "originalText": "यस्त्विन्द्रियाणि मनसा नियम्यारभतेऽर्जुन ।\nकर्मेन्द्रियैः कर्मयोगमसक्तः स विशिष्यते ॥",
+      "translatedText": "But one who controls the senses with the mind and, without attachment, uses the organs of action for work, Arjuna, is better.",
+      "sourceReference": "Bhagavad Gita 3.7",
+      "tags": "gita"
+    },
+    {
+      "id": 1383,
+      "categoryId": 113,
+      "dayNumber": 283,
+      "originalText": "तस्मात्त्वमिन्द्रियाण्यादौ नियम्य भरतर्षभ ।\nपाप्मानं प्रजहि ह्येनं ज्ञानविज्ञाननाशनम् ॥",
+      "translatedText": "Therefore, best of the Bharatas, first bring the senses under control, and then put an end to this harmful thing that ruins knowledge and wisdom.",
+      "sourceReference": "Bhagavad Gita 3.41",
+      "tags": "gita"
+    },
+    {
+      "id": 1384,
+      "categoryId": 112,
+      "dayNumber": 284,
+      "originalText": "यदि ह्यहं न वर्तेयं जातु कर्मण्यतन्द्रितः ।\nमम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः ॥",
+      "translatedText": "If I ever stopped working, untiring as I am, people would follow My example in everything, Partha, and stop too.",
+      "sourceReference": "Bhagavad Gita 3.23",
+      "tags": "gita"
+    },
+    {
+      "id": 1385,
+      "categoryId": 112,
+      "dayNumber": 285,
+      "originalText": "यज्ञशिष्टाशिनः सन्तो मुच्यन्ते सर्वकिल्बिषैः ।\nभुञ्जते ते त्वघं पापा ये पचन्त्यात्मकारणात् ॥",
+      "translatedText": "The good who eat what is left after the offering are freed from all wrongs; but those who cook only for themselves eat sin.",
+      "sourceReference": "Bhagavad Gita 3.13",
+      "tags": "gita"
+    },
+    {
+      "id": 1386,
+      "categoryId": 111,
+      "dayNumber": 286,
+      "originalText": "स एवायं मया तेऽद्य योगः प्रोक्तः पुरातनः ।\nभक्तोऽसि मे सखा चेति रहस्यं ह्येतदुत्तमम् ॥",
+      "translatedText": "That same ancient yoga has been told to you today, because you are My devotee and friend. It is the highest secret.",
+      "sourceReference": "Bhagavad Gita 4.3",
+      "tags": "gita"
+    },
+    {
+      "id": 1387,
+      "categoryId": 112,
+      "dayNumber": 287,
+      "originalText": "गतसङ्गस्य मुक्तस्य ज्ञानावस्थितचेतसः ।\nयज्ञायाचरतः कर्म समग्रं प्रविलीयते ॥",
+      "translatedText": "For one whose attachment is gone, who is free, whose mind rests in knowledge and who acts as an offering, all action melts away.",
+      "sourceReference": "Bhagavad Gita 4.23",
+      "tags": "gita"
+    },
+    {
+      "id": 1388,
+      "categoryId": 113,
+      "dayNumber": 288,
+      "originalText": "आवृतं ज्ञानमेतेन ज्ञानिनो नित्यवैरिणा ।\nकामरूपेण कौन्तेय दुष्पूरेणानलेन च ॥",
+      "translatedText": "Wisdom is covered by this constant enemy of the wise, desire, which is like a fire that is never satisfied, Kaunteya.",
+      "sourceReference": "Bhagavad Gita 3.39",
+      "tags": "gita"
+    },
+    {
+      "id": 1389,
+      "categoryId": 112,
+      "dayNumber": 289,
+      "originalText": "न कर्मणामनारम्भान्नैष्कर्म्यं पुरुषोऽश्नुते ।\nन च संन्यसनादेव सिद्धिं समधिगच्छति ॥",
+      "translatedText": "No one reaches freedom from action by simply not acting, and no one reaches perfection by giving up work alone.",
+      "sourceReference": "Bhagavad Gita 3.4",
       "tags": "gita"
     }
   ]
